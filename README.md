@@ -174,7 +174,23 @@ npx drizzle-kit generate
 
 ## Pruebas
 
-Lógica de dominio (`src/domain/*`) está pensada para tests unitarios puros. El stack Jest queda pendiente de configurar en v2 (`jest-expo` + `@testing-library/react-native`).
+Tests unitarios del dominio puros con Jest + ts-jest (no requiere device ni Metro):
+
+```bash
+pnpm test          # run once
+pnpm test:watch    # watch mode
+pnpm typecheck     # tsc --noEmit
+```
+
+Cobertura actual (67 tests, 5 suites):
+
+- `src/domain/__tests__/dates.test.ts` — toIsoDate, addDays, eachDay, weekdayOf, start/endOfMonth (años bisiestos incluidos)
+- `src/domain/__tests__/streak.test.ts` — currentStreak, bestStreak, takenToday, adherence, daysToGoal
+- `src/domain/__tests__/gamification.test.ts` — levelFromXp, xpForLog (water/early bonuses), streakBonusXp
+- `src/domain/__tests__/achievements.test.ts` — computeAchievementProgress, newlyUnlocked
+- `src/domain/__tests__/pet.test.ts` — petStateFrom (umbrales weak/normal/strong), messageIndexForDay
+
+Tests de componentes RN (`jest-expo` + `@testing-library/react-native`) — pendiente v2.
 
 ## Limitaciones conocidas v1
 
