@@ -1,56 +1,192 @@
-# Welcome to your Expo app 👋
+# CreatinApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App móvil para recordar y registrar la toma diaria de creatina, con racha, estadísticas, notificaciones persistentes ("Creatina Police"), gamificación, mascota virtual y widget de pantalla de inicio.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- **Expo SDK 56** + **React Native 0.85** + **React 19** (TypeScript estricto)
+- **Expo Router** (file-based routing)
+- **react-native-paper** v5 (Material 3) para la UI
+- **Zustand** + **TanStack Query** para estado
+- **expo-sqlite** + **Drizzle ORM** para persistencia local offline-first
+- **expo-notifications** + **expo-task-manager** para recordatorios y Creatina Police
+- **react-native-android-widget** para el widget de pantalla de inicio (Android)
+- **@supabase/supabase-js** para sincronización opcional en la nube
+- **i18next** + **react-i18next** (español por defecto, estructura para inglés)
 
-   ```bash
-   npm install
-   ```
+## Estructura
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/                     # Expo Router (routes file-based)
+    _layout.tsx            # Root: providers + bootstrap
+    onboarding.tsx
+    (tabs)/                # Pestañas principales
+      _layout.tsx
+      index.tsx            # Home (dosis hoy, racha, botón)
+      stats.tsx            # Calendario adherencia + objetivo 365
+      achievements.tsx     # Logros
+      pet.tsx              # Mascota + nivel/XP
+      settings.tsx         # Ajustes
+  core/                    # theme, query-client
+  data/
+    db/                    # Drizzle schema, cliente, bootstrap
+    repositories/          # dose-logs, reminders, profile, achievements
+  domain/                  # Lógica pura testeable (streak, achievements, pet, gamification, police)
+  features/home/           # Casos de uso (take-dose, use-home-state, use-police-escalation)
+  services/
+    notifications/         # Canales, categorías, programación, escalada Police
+    supabase/              # Cliente lazy + sync diferencial
+    widget/                # Widget JSX + handler
+  state/                   # Zustand stores
+  i18n/                    # i18next + locales/{es,en}.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Requisitos previos
 
-### Other setup steps
+- **Node.js 22+** (verificado en 22.22.3)
+- **pnpm 10+** (recomendado sobre npm)
+- **JDK 17** (Temurin recomendado)
+- **Android SDK** con `platform-tools`, `platforms;android-35`, `build-tools;35.0.0`, `build-tools;36.0.0`, `cmake;3.22.1` y `ndk;27.1.12297006`
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Instalar Android SDK (sin Android Studio)
 
-## Learn more
+```powershell
+# Descargar cmdline-tools
+$dst = "$env:LOCALAPPDATA\Android\Sdk"
+New-Item -ItemType Directory -Force -Path "$dst\cmdline-tools" | Out-Null
+Invoke-WebRequest -Uri "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip" -OutFile "$env:TEMP\clt.zip"
+Expand-Archive -Path "$env:TEMP\clt.zip" -DestinationPath "$dst\cmdline-tools" -Force
+Rename-Item "$dst\cmdline-tools\cmdline-tools" "latest"
 
-To learn more about developing your project with Expo, look at the following resources:
+# Variables de entorno
+[Environment]::SetEnvironmentVariable("ANDROID_HOME", $dst, "User")
+[Environment]::SetEnvironmentVariable("ANDROID_SDK_ROOT", $dst, "User")
+[Environment]::SetEnvironmentVariable("Path", "$env:Path;$dst\cmdline-tools\latest\bin;$dst\platform-tools", "User")
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Reiniciar terminal y aceptar licencias + instalar componentes
+sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "build-tools;36.0.0" "cmake;3.22.1" "ndk;27.1.12297006"
+```
 
-## Join the community
+## Quickstart
 
-Join our community of developers creating universal apps.
+```bash
+# Instalar dependencias
+pnpm install
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Generar proyecto Android nativo
+npx expo prebuild --platform android
+
+# Ejecutar en dispositivo conectado por USB
+pnpm android
+```
+
+## Variables de entorno (Supabase opcional)
+
+Crear `.env` en la raíz (no commitear):
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=<publishable-key>
+```
+
+Sin estas variables, la app funciona en modo 100% local. Al añadirlas, `src/services/supabase/sync.ts` empieza a empujar cambios.
+
+## Esquema Supabase
+
+Las tablas que el cliente espera (con RLS por `auth.uid()`):
+
+```sql
+create table profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  xp integer not null default 0,
+  pet_state text not null default 'normal',
+  goal_target_days integer not null default 365,
+  timezone text not null default 'UTC',
+  best_streak integer not null default 0,
+  current_streak integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+create table supplements (
+  id text primary key,
+  name text not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table reminders (
+  id text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  supplement_id text not null references supplements(id) on delete cascade,
+  time_local text not null,
+  days_of_week jsonb not null default '[]'::jsonb,
+  enabled boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table dose_logs (
+  id text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  supplement_id text not null references supplements(id) on delete cascade,
+  date text not null,
+  scheduled_at timestamptz not null,
+  taken_at timestamptz,
+  status text not null default 'pending',
+  with_water boolean not null default false,
+  source text not null default 'manual',
+  updated_at timestamptz not null default now()
+);
+
+create table user_achievements (
+  achievement_id text not null,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  unlocked_at timestamptz not null default now(),
+  primary key (achievement_id, user_id)
+);
+
+-- RLS
+alter table profiles enable row level security;
+alter table reminders enable row level security;
+alter table dose_logs enable row level security;
+alter table user_achievements enable row level security;
+
+create policy "own profile" on profiles using (auth.uid() = user_id);
+create policy "own reminders" on reminders using (auth.uid() = user_id);
+create policy "own logs" on dose_logs using (auth.uid() = user_id);
+create policy "own achievements" on user_achievements using (auth.uid() = user_id);
+```
+
+Auth recomendada: **anónima** (`auth.signInAnonymously()`), que el cliente intenta automáticamente la primera vez.
+
+## Migraciones de base de datos
+
+v1 usa `CREATE TABLE IF NOT EXISTS` idempotente en `src/data/db/bootstrap.ts`. Para evolucionar el schema:
+
+```bash
+# Generar SQL de migración a partir del schema TypeScript
+npx drizzle-kit generate
+
+# Aplicar manualmente (o desde la app llamando a un migrator)
+```
+
+## Pruebas
+
+Lógica de dominio (`src/domain/*`) está pensada para tests unitarios puros. El stack Jest queda pendiente de configurar en v2 (`jest-expo` + `@testing-library/react-native`).
+
+## Limitaciones conocidas v1
+
+- **Police escalada en background**: si la app está cerrada cuando llega la hora del recordatorio, las notificaciones de seguimiento no se programan hasta que el usuario vuelve a abrir la app. La solución completa requiere `Notifications.registerTaskAsync` (headless task) — pendiente v2.
+- **iOS**: el código es multiplataforma pero falta probar en Mac + adaptar el widget a WidgetKit. v1 entrega Android.
+- **Charts**: stats usa `react-native-calendars` (heatmap) + ProgressBar. Gráficas avanzadas (Victory/Skia) — pendiente.
+- **Drizzle migrations**: `drizzle-kit generate` no se ha cableado a runtime; el schema v1 usa bootstrap SQL.
+
+## Roadmap (post-v1)
+
+- Ranking mundial y clasificación por países (Supabase + leaderboards)
+- Integración Hevy/Strong (recordatorio post-entreno)
+- Premium: multi-suplemento, export, IA de horarios, suscripciones
+- Widget iOS (WidgetKit) y push remoto (FCM)
+- Headless background task para Creatina Police

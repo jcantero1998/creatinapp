@@ -1,0 +1,65 @@
+/**
+ * Hook bundle for the Home screen.
+ *
+ * Reads the dose history, current streak, best streak, today's log and a
+ * mutation to confirm the dose. UI components consume this through a
+ * single hook to keep render logic clean.
+ */
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { QK } from '@/core/query-client';
+import { listAllLogs } from '@/data/repositories/dose-logs';
+import { getProfile } from '@/data/repositories/profile';
+import { findDailyReminder } from '@/data/repositories/reminders';
+import { petStateFrom } from '@/domain/pet';
+import { bestStreak, currentStreak, takenToday, totalTaken } from '@/domain/streak';
+
+import { takeDose, type TakeDoseResult } from './take-dose';
+
+export function useHomeState() {
+  const logsQuery = useQuery({
+    queryKey: QK.allLogs,
+    queryFn: listAllLogs,
+  });
+  const profileQuery = useQuery({
+    queryKey: QK.profile,
+    queryFn: getProfile,
+  });
+  const reminderQuery = useQuery({
+    queryKey: QK.reminders,
+    queryFn: findDailyReminder,
+  });
+
+  const logs = logsQuery.data ?? [];
+  const profile = profileQuery.data;
+  const reminder = reminderQuery.data;
+
+  return {
+    loading: logsQuery.isLoading || profileQuery.isLoading,
+    logs,
+    profile,
+    reminder,
+    currentStreak: currentStreak(logs),
+    bestStreak: bestStreak(logs),
+    takenToday: takenToday(logs),
+    totalTaken: totalTaken(logs),
+    petState: petStateFrom(logs),
+    nextDoseTime: reminder?.enabled ? reminder.timeLocal : null,
+    goalTargetDays: profile?.goalTargetDays ?? 365,
+  };
+}
+
+/** Mutation: confirm today's dose. */
+export function useTakeDose() {
+  const qc = useQueryClient();
+  return useMutation<TakeDoseResult, Error, { withWater?: boolean }>({
+    mutationFn: ({ withWater } = {}) => takeDose({ withWater }),
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: QK.allLogs }),
+        qc.invalidateQueries({ queryKey: QK.profile }),
+        qc.invalidateQueries({ queryKey: QK.achievements }),
+      ]);
+    },
+  });
+}

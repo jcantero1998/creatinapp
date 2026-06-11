@@ -1,0 +1,195 @@
+{
+  "common": {
+    "appName": "CreatinApp",
+    "yes": "Sí",
+    "no": "No",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "done": "Hecho",
+    "skip": "Omitir",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "tomorrow": "Mañana",
+    "now": "Ahora"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Bienvenido a CreatinApp",
+      "body": "Tu compañero para no saltarte la creatina ni un solo día."
+    },
+    "streak": {
+      "title": "Construye tu racha",
+      "body": "Cada día que registras tu toma, tu mascota se pone más fuerte. Cada día que faltas, se debilita."
+    },
+    "reminder": {
+      "title": "Recordatorio diario",
+      "body": "Te avisaremos a la hora que tú elijas. Y si no contestas... llega la Creatina Police."
+    },
+    "ready": {
+      "title": "¿Listo?",
+      "body": "Objetivo: 365 días seguidos. Vamos a por ello.",
+      "cta": "Empezar"
+    }
+  },
+  "tabs": {
+    "home": "Hoy",
+    "stats": "Estadísticas",
+    "achievements": "Logros",
+    "pet": "Mascota",
+    "settings": "Ajustes"
+  },
+  "home": {
+    "streakLabel": "Racha actual",
+    "streakDays_one": "{{count}} día",
+    "streakDays_other": "{{count}} días",
+    "bestStreak": "Mejor: {{count}}",
+    "nextDose": "Próxima dosis",
+    "tookIt": "Ya me la he tomado",
+    "tookItWithWater": "Tomada con agua",
+    "tookItToday": "¡Hecho hoy!",
+    "missedToday": "Aún no la has tomado",
+    "goalProgress": "{{current}} / {{target}} días",
+    "petGreetingStrong": "¡Tus músculos te lo agradecen!",
+    "petGreetingNormal": "Hoy toca rellenar los depósitos.",
+    "petGreetingWeak": "Tus músculos me están esperando..."
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "monthlyAdherence": "Adherencia mensual",
+    "adherenceValue": "{{value}}%",
+    "daysCompleted": "Días completados",
+    "daysMissed": "Días fallados",
+    "yearGoal": "Objetivo 365 días",
+    "yearProgress": "{{current}} de 365"
+  },
+  "achievements": {
+    "title": "Logros",
+    "unlocked": "Desbloqueado",
+    "locked": "Bloqueado",
+    "progress": "{{current}} / {{target}}",
+    "items": {
+      "streak7": { "title": "Primera semana", "description": "7 días seguidos sin fallar." },
+      "streak30": { "title": "Un mes de constancia", "description": "30 días seguidos sin fallar." },
+      "streak100": { "title": "Triple dígito", "description": "100 días seguidos. Eres una máquina." },
+      "streak365": { "title": "Un año entero", "description": "365 días seguidos. Leyenda viva." },
+      "firstDose": { "title": "Bautismo creatínico", "description": "Registra tu primera dosis." },
+      "earlyBird": { "title": "Madrugador", "description": "Toma la creatina antes de las 9:00, 5 veces." },
+      "waterMaster": { "title": "Hidratado", "description": "Toma la creatina con agua 30 veces." }
+    }
+  },
+  "pet": {
+    "title": "Tu mascota",
+    "level": "Nivel: {{level}}",
+    "xp": "{{current}} / {{next}} XP",
+    "states": {
+      "strong": "Fuerte y feliz",
+      "normal": "Tirando para arriba",
+      "weak": "Flacucha y triste"
+    },
+    "messages": {
+      "strong": [
+        "¡Tus músculos te lo agradecen!",
+        "Estás imparable, sigue así.",
+        "Arnold estaría orgulloso."
+      ],
+      "normal": [
+        "Hoy toca rellenar los depósitos.",
+        "Vamos, una dosis más.",
+        "No bajes el ritmo ahora."
+      ],
+      "weak": [
+        "Tus músculos me están esperando...",
+        "Tus depósitos de fosfocreatina están decepcionados.",
+        "Arnold no estaría orgulloso."
+      ]
+    },
+    "levels": {
+      "novato": "Novato",
+      "natural_plus": "Natural Plus",
+      "monstruo": "Monstruo del Gym"
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "reminder": {
+      "section": "Recordatorio diario",
+      "time": "Hora del recordatorio",
+      "enabled": "Activado"
+    },
+    "water": {
+      "section": "Agua",
+      "enabled": "Recordar beber agua",
+      "description": "Te avisaremos para que la tomes con un vaso de agua."
+    },
+    "police": {
+      "section": "Creatina Police",
+      "enabled": "Modo Creatina Police",
+      "description": "Si no marcas la toma, te perseguimos con notificaciones cada vez más dramáticas hasta que cedas."
+    },
+    "goal": {
+      "section": "Objetivo",
+      "target": "Objetivo de días",
+      "current": "Vas por el día {{current}} de {{target}}"
+    },
+    "data": {
+      "section": "Datos",
+      "export": "Exportar datos",
+      "clear": "Borrar historial",
+      "clearConfirm": "¿Seguro? Esto borra toda tu racha e historial."
+    },
+    "about": {
+      "section": "Acerca de",
+      "version": "Versión {{version}}",
+      "credits": "Hecho con creatina y café."
+    }
+  },
+  "notifications": {
+    "channels": {
+      "dailyName": "Recordatorio diario",
+      "dailyDescription": "Tu aviso para tomar la creatina cada día.",
+      "policeName": "Creatina Police",
+      "policeDescription": "Avisos escalados si no marcas la toma.",
+      "waterName": "Hidratación",
+      "waterDescription": "Avisos para beber agua con la creatina."
+    },
+    "categories": {
+      "doseAction": "Ya me la he tomado"
+    },
+    "daily": {
+      "title": "Hora de la creatina",
+      "body": "Marca que ya te la has tomado para mantener tu racha."
+    },
+    "water": {
+      "title": "Acompáñala con agua",
+      "body": "Un vaso grande para que la creatina haga su magia."
+    },
+    "police": {
+      "stage1": {
+        "title": "Eh, ¿y tu creatina?",
+        "body": "Aún no has confirmado la toma de hoy."
+      },
+      "stage2": {
+        "title": "Tus músculos preguntan por ti",
+        "body": "Llevas {{minutes}} minutos sin marcar. ¿Va todo bien?"
+      },
+      "stage3": {
+        "title": "Tus depósitos de fosfocreatina están decepcionados",
+        "body": "Esto se está poniendo serio. ¡Tómate la dosis!"
+      },
+      "stage4": {
+        "title": "Arnold no estaría orgulloso",
+        "body": "Última oportunidad antes de romper la racha."
+      }
+    }
+  },
+  "widget": {
+    "streak": "Racha",
+    "today": "Hoy",
+    "nextAt": "Próxima a las {{time}}",
+    "tookIt": "Ya me la tomé",
+    "alreadyTaken": "✓ Tomada hoy"
+  }
+}

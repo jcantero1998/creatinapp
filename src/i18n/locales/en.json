@@ -1,0 +1,97 @@
+{
+  "common": {
+    "appName": "CreatinApp",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "next": "Next",
+    "back": "Back",
+    "done": "Done",
+    "skip": "Skip",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "now": "Now"
+  },
+  "onboarding": {
+    "welcome": { "title": "Welcome to CreatinApp", "body": "Your buddy to never skip creatine again." },
+    "streak": { "title": "Build your streak", "body": "Each day you log makes your mascot stronger. Miss a day, it gets weaker." },
+    "reminder": { "title": "Daily reminder", "body": "We'll ping you at your chosen time. If you ignore us, the Creatine Police shows up." },
+    "ready": { "title": "Ready?", "body": "Goal: 365 days in a row. Let's go.", "cta": "Start" }
+  },
+  "tabs": { "home": "Today", "stats": "Stats", "achievements": "Achievements", "pet": "Mascot", "settings": "Settings" },
+  "home": {
+    "streakLabel": "Current streak",
+    "streakDays_one": "{{count}} day",
+    "streakDays_other": "{{count}} days",
+    "bestStreak": "Best: {{count}}",
+    "nextDose": "Next dose",
+    "tookIt": "I took it",
+    "tookItWithWater": "Taken with water",
+    "tookItToday": "Done today!",
+    "missedToday": "Not taken yet",
+    "goalProgress": "{{current}} / {{target}} days",
+    "petGreetingStrong": "Your muscles thank you!",
+    "petGreetingNormal": "Time to refill the tanks.",
+    "petGreetingWeak": "Your muscles are waiting..."
+  },
+  "stats": { "title": "Stats", "monthlyAdherence": "Monthly adherence", "adherenceValue": "{{value}}%", "daysCompleted": "Days completed", "daysMissed": "Days missed", "yearGoal": "365-day goal", "yearProgress": "{{current}} of 365" },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "progress": "{{current}} / {{target}}",
+    "items": {
+      "streak7": { "title": "First week", "description": "7 days in a row." },
+      "streak30": { "title": "A month of grit", "description": "30 days in a row." },
+      "streak100": { "title": "Triple digit", "description": "100 days. You're a machine." },
+      "streak365": { "title": "Full year", "description": "365 days in a row. Living legend." },
+      "firstDose": { "title": "First scoop", "description": "Log your first dose." },
+      "earlyBird": { "title": "Early bird", "description": "Take it before 9am, 5 times." },
+      "waterMaster": { "title": "Hydrated", "description": "Take it with water 30 times." }
+    }
+  },
+  "pet": {
+    "title": "Your mascot",
+    "level": "Level: {{level}}",
+    "xp": "{{current}} / {{next}} XP",
+    "states": { "strong": "Strong and happy", "normal": "Hanging in there", "weak": "Skinny and sad" },
+    "messages": {
+      "strong": ["Your muscles thank you!", "Unstoppable, keep going.", "Arnold would be proud."],
+      "normal": ["Time to refill the tanks.", "Come on, one more dose.", "Don't slow down now."],
+      "weak": ["Your muscles are waiting...", "Your phosphocreatine stores are disappointed.", "Arnold would not be proud."]
+    },
+    "levels": { "novato": "Rookie", "natural_plus": "Natural Plus", "monstruo": "Gym Monster" }
+  },
+  "settings": {
+    "title": "Settings",
+    "reminder": { "section": "Daily reminder", "time": "Reminder time", "enabled": "Enabled" },
+    "water": { "section": "Water", "enabled": "Remind to drink water", "description": "We'll remind you to take it with a glass of water." },
+    "police": { "section": "Creatine Police", "enabled": "Creatine Police mode", "description": "If you don't mark the dose we chase you with escalating notifications until you give in." },
+    "goal": { "section": "Goal", "target": "Days goal", "current": "Day {{current}} of {{target}}" },
+    "data": { "section": "Data", "export": "Export data", "clear": "Clear history", "clearConfirm": "Sure? This deletes your streak and history." },
+    "about": { "section": "About", "version": "Version {{version}}", "credits": "Made with creatine and coffee." }
+  },
+  "notifications": {
+    "channels": {
+      "dailyName": "Daily reminder",
+      "dailyDescription": "Your daily nudge to take creatine.",
+      "policeName": "Creatine Police",
+      "policeDescription": "Escalating reminders if you ignore the daily one.",
+      "waterName": "Hydration",
+      "waterDescription": "Reminders to drink water with your creatine."
+    },
+    "categories": { "doseAction": "I took it" },
+    "daily": { "title": "Creatine time", "body": "Mark it taken to keep your streak alive." },
+    "water": { "title": "Drink water with it", "body": "A big glass so creatine does its magic." },
+    "police": {
+      "stage1": { "title": "Hey, where's your creatine?", "body": "You haven't logged today's dose yet." },
+      "stage2": { "title": "Your muscles are asking about you", "body": "{{minutes}} minutes since reminder. Everything ok?" },
+      "stage3": { "title": "Your phosphocreatine stores are disappointed", "body": "It's getting serious. Take it!" },
+      "stage4": { "title": "Arnold would not be proud", "body": "Last chance before the streak breaks." }
+    }
+  },
+  "widget": { "streak": "Streak", "today": "Today", "nextAt": "Next at {{time}}", "tookIt": "I took it", "alreadyTaken": "✓ Taken today" }
+}
