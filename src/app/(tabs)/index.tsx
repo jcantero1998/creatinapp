@@ -215,8 +215,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   titleIcon: {
-    width: 30,
-    height: 30,
+    width: 36,
+    height: 36,
     resizeMode: "contain",
   },
   streakCard: {
