@@ -162,7 +162,7 @@ export default function HomeScreen() {
           <View style={styles.ctaWrap}>
             <Button
               mode="contained"
-              icon={home.takenToday ? "check-circle" : "pill"}
+              icon={home.takenToday ? "check-circle" : "check-bold"}
               loading={takeDose.isPending}
               disabled={home.takenToday || takeDose.isPending}
               onPress={onTake}
