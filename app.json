@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.creatinapp.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#FFF1E6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
