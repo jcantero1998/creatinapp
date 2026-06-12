@@ -12,6 +12,13 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import type { SupportedLang } from "@/i18n";
 
+/**
+ * How the app should choose between the light and dark Paper themes.
+ *  - "system": follow the OS-level appearance (default).
+ *  - "light" / "dark": user override, persisted forever until cleared.
+ */
+export type ThemePreference = "system" | "light" | "dark";
+
 interface SettingsState {
   /** App language (es / en). */
   language: SupportedLang;
@@ -25,12 +32,15 @@ interface SettingsState {
   goalTargetDays: number;
   /** Whether the onboarding flow has been completed. */
   onboardingCompleted: boolean;
+  /** Appearance preference. Defaults to following the OS. */
+  themePreference: ThemePreference;
 
   setLanguage: (lang: SupportedLang) => void;
   setReminderTime: (time: string) => void;
   setReminderEnabled: (enabled: boolean) => void;
   setPoliceEnabled: (enabled: boolean) => void;
   setGoalTargetDays: (days: number) => void;
+  setThemePreference: (preference: ThemePreference) => void;
   completeOnboarding: () => void;
   reset: () => void;
 }
@@ -42,6 +52,7 @@ const DEFAULTS = {
   policeEnabled: true,
   goalTargetDays: 365,
   onboardingCompleted: false,
+  themePreference: "system" as ThemePreference,
 } as const;
 
 export const useSettingsStore = create<SettingsState>()(
@@ -54,6 +65,7 @@ export const useSettingsStore = create<SettingsState>()(
       setPoliceEnabled: (policeEnabled) => set({ policeEnabled }),
       setGoalTargetDays: (goalTargetDays) =>
         set({ goalTargetDays: Math.max(1, Math.floor(goalTargetDays)) }),
+      setThemePreference: (themePreference) => set({ themePreference }),
       completeOnboarding: () => set({ onboardingCompleted: true }),
       reset: () => set({ ...DEFAULTS }),
     }),

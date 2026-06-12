@@ -11,6 +11,7 @@ import {
     Dialog,
     List,
     Portal,
+    SegmentedButtons,
     Switch,
     Text,
     TextInput,
@@ -97,6 +98,38 @@ export default function SettingsScreen() {
                 setEditingTime(true);
               }}
             />
+          </Card>
+
+          {/* Appearance */}
+          <Card mode="contained" style={styles.card}>
+            <Card.Title title={t("settings.appearance.section")} />
+            <Card.Content>
+              <SegmentedButtons
+                value={settings.themePreference}
+                onValueChange={(v) =>
+                  settings.setThemePreference(
+                    v as typeof settings.themePreference,
+                  )
+                }
+                buttons={[
+                  {
+                    value: "system",
+                    label: t("settings.appearance.system"),
+                    icon: "cellphone",
+                  },
+                  {
+                    value: "light",
+                    label: t("settings.appearance.light"),
+                    icon: "white-balance-sunny",
+                  },
+                  {
+                    value: "dark",
+                    label: t("settings.appearance.dark"),
+                    icon: "weather-night",
+                  },
+                ]}
+              />
+            </Card.Content>
           </Card>
 
           {/* Creatina Police */}

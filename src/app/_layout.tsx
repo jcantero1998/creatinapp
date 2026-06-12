@@ -27,13 +27,22 @@ import { bootstrapDatabase } from "@/data/db/bootstrap";
 import "@/i18n";
 import { initializeNotifications } from "@/services/notifications";
 import { registerWidgetHandler } from "@/services/widget";
+import { useSettingsStore } from "@/state/settings-store";
 
 // Silence noisy RN Web deprecation warnings before anything else mounts.
 installWebWarningFilter();
 
 export default function RootLayout() {
-  const scheme = useColorScheme();
-  const theme = scheme === "dark" ? darkTheme : lightTheme;
+  const systemScheme = useColorScheme();
+  const themePreference = useSettingsStore((s) => s.themePreference);
+  // "system" defers to the OS-level appearance, otherwise the explicit
+  // user override wins. We compare against "dark" rather than "light" so
+  // an undefined scheme falls back to light (matches RN's default).
+  const isDark =
+    themePreference === "system"
+      ? systemScheme === "dark"
+      : themePreference === "dark";
+  const theme = isDark ? darkTheme : lightTheme;
   const [bootstrapped, setBootstrapped] = useState(false);
 
   useEffect(() => {
@@ -69,7 +78,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <PaperProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
-          <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+          <StatusBar style={isDark ? "light" : "dark"} />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="onboarding" options={{ animation: "fade" }} />

@@ -125,6 +125,12 @@
       "time": "Reminder time",
       "enabled": "Enabled"
     },
+    "appearance": {
+      "section": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "police": {
       "section": "Creatine Police",
       "enabled": "Creatine Police mode",
