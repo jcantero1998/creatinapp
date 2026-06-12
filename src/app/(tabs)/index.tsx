@@ -34,15 +34,12 @@ export default function HomeScreen() {
   // confetti layer can replay its one-shot animation. Persists at the
   // last value while idle; ConfettiBurst returns null until > 0.
   const [burstKey, setBurstKey] = useState(0);
-  const onTake = useCallback(
-    (withWater: boolean) => {
-      takeDose.mutate(
-        { withWater },
-        { onSuccess: () => setBurstKey((k) => k + 1) },
-      );
-    },
-    [takeDose],
-  );
+  const onTake = useCallback(() => {
+    takeDose.mutate(
+      { withWater: false },
+      { onSuccess: () => setBurstKey((k) => k + 1) },
+    );
+  }, [takeDose]);
 
   const motivationalMessage = useMemo(() => {
     // Once today's dose is confirmed we celebrate the win instead of
@@ -168,21 +165,12 @@ export default function HomeScreen() {
               icon={home.takenToday ? "check-circle" : "pill"}
               loading={takeDose.isPending}
               disabled={home.takenToday || takeDose.isPending}
-              onPress={() => onTake(false)}
+              onPress={onTake}
               style={styles.ctaPrimary}
               contentStyle={styles.ctaPrimaryContent}
               labelStyle={styles.ctaPrimaryLabel}
             >
               {home.takenToday ? t("home.tookItToday") : t("home.tookIt")}
-            </Button>
-            <Button
-              mode="outlined"
-              icon="water-outline"
-              disabled={home.takenToday || takeDose.isPending}
-              onPress={() => onTake(true)}
-              style={styles.ctaSecondary}
-            >
-              {t("home.tookItWithWater")}
             </Button>
           </View>
         </ScrollView>
@@ -231,5 +219,4 @@ const styles = StyleSheet.create({
   ctaPrimary: { borderRadius: 16 },
   ctaPrimaryContent: { paddingVertical: Spacing.two },
   ctaPrimaryLabel: { fontSize: 16, fontWeight: "700" },
-  ctaSecondary: { borderRadius: 16 },
 });

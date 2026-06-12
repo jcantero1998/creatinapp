@@ -47,7 +47,6 @@
     "bestStreak": "Best: {{count}}",
     "nextDose": "Next dose",
     "tookIt": "I took it",
-    "tookItWithWater": "Taken with water",
     "tookItToday": "Done today!",
     "missedToday": "Not taken yet",
     "goalProgress": "{{current}} / {{target}} days"
