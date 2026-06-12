@@ -19,6 +19,7 @@ import {
   totalTaken,
 } from "@/domain/streak";
 import type { DoseLog } from "@/domain/types";
+import { useSettingsStore } from "@/state/settings-store";
 
 import { takeDose, type TakeDoseResult } from "./take-dose";
 
@@ -40,6 +41,18 @@ export function useHomeState() {
   const profile = profileQuery.data;
   const reminder = reminderQuery.data;
 
+  // The persisted reminders table is the source of truth on native, but the
+  // web preview runs against a no-op SQLite stub, so the row is never
+  // populated. Fall back to the Zustand settings store (AsyncStorage-backed),
+  // which is always present and reflects whatever the user picked in
+  // Settings → "Hora del recordatorio". When the daily reminder is fully
+  // disabled in settings we explicitly hide the time.
+  const settingsReminderTime = useSettingsStore((s) => s.reminderTime);
+  const settingsReminderEnabled = useSettingsStore((s) => s.reminderEnabled);
+  const persistedTime = reminder?.enabled ? reminder.timeLocal : null;
+  const fallbackTime = settingsReminderEnabled ? settingsReminderTime : null;
+  const nextDoseTime = persistedTime ?? fallbackTime;
+
   return {
     loading: logsQuery.isLoading || profileQuery.isLoading,
     logs,
@@ -50,7 +63,7 @@ export function useHomeState() {
     takenToday: takenToday(logs),
     totalTaken: totalTaken(logs),
     mood: moodFromAdherence(logs),
-    nextDoseTime: reminder?.enabled ? reminder.timeLocal : null,
+    nextDoseTime,
     goalTargetDays: profile?.goalTargetDays ?? 365,
   };
 }
