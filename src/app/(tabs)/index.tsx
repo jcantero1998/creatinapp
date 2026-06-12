@@ -66,19 +66,17 @@ export default function HomeScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.titleRow}>
-            <RNImage
-              source={require("../../../assets/images/icon.png")}
-              // The user-provided artwork is a black monochrome silhouette,
-              // so we tint it with the surface text color to keep it legible
-              // on both light and dark themes.
-              style={[
-                styles.titleIcon,
-                { tintColor: theme.colors.onBackground },
-              ]}
-              accessibilityIgnoresInvertColors
+            <View
+              style={styles.titleIconBadge}
               accessibilityRole="image"
               accessibilityLabel={t("common.appName")}
-            />
+            >
+              <RNImage
+                source={require("../../../assets/images/icon.png")}
+                style={styles.titleIcon}
+                accessibilityIgnoresInvertColors
+              />
+            </View>
             <Text variant="headlineMedium" style={styles.greeting}>
               {t("common.appName")}
             </Text>
@@ -208,9 +206,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.two,
   },
-  titleIcon: {
+  titleIconBadge: {
     width: 44,
     height: 44,
+    borderRadius: 22,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  titleIcon: {
+    width: 30,
+    height: 30,
     resizeMode: "contain",
   },
   streakCard: {
