@@ -52,8 +52,24 @@ export default function OnboardingScreen() {
   const reminderTime = useSettingsStore((s) => s.reminderTime);
   const waterEnabled = useSettingsStore((s) => s.waterReminderEnabled);
 
+  // Suppress scroll-driven page updates while a programmatic scrollTo is
+  // animating. Without this, onScroll fires for every intermediate offset
+  // and the dot index flickers between the old and new page until the
+  // animation settles.
+  const animatingRef = useRef(false);
+
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (animatingRef.current) return;
+      const idx = Math.round(e.nativeEvent.contentOffset.x / width);
+      if (idx !== page && idx >= 0 && idx < PAGES.length) setPage(idx);
+    },
+    [width, page],
+  );
+
+  const onMomentumEnd = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      animatingRef.current = false;
       const idx = Math.round(e.nativeEvent.contentOffset.x / width);
       if (idx !== page && idx >= 0 && idx < PAGES.length) setPage(idx);
     },
@@ -67,7 +83,12 @@ export default function OnboardingScreen() {
       // after a programmatic scrollTo, so the dots / next button would
       // otherwise get stuck on the previous page.
       setPage(clamped);
+      animatingRef.current = true;
       scrollRef.current?.scrollTo({ x: clamped * width, animated: true });
+      // Safety release in case onMomentumScrollEnd never fires (e.g. web).
+      setTimeout(() => {
+        animatingRef.current = false;
+      }, 450);
     },
     [width],
   );
@@ -101,7 +122,7 @@ export default function OnboardingScreen() {
           pagingEnabled
           showsHorizontalScrollIndicator={false}
           onScroll={onScroll}
-          onMomentumScrollEnd={onScroll}
+          onMomentumScrollEnd={onMomentumEnd}
           scrollEventThrottle={32}
           style={styles.pager}
         >
