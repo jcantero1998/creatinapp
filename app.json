@@ -37,7 +37,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FF6B35",
+          "backgroundColor": "#0061A4",
           "android": {
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76
@@ -48,7 +48,7 @@
       [
         "expo-notifications",
         {
-          "color": "#FF6B35",
+          "color": "#0061A4",
           "defaultChannel": "creatina-daily"
         }
       ],

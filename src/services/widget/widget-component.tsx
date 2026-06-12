@@ -31,14 +31,22 @@ export interface WidgetData {
   };
 }
 
+// Widget palette aligned with the Material 3 "Azure Blue" theme defined
+// in `@/core/theme`. We can't import that file here because Glance compiles
+// JSX into native views without the Paper theme provider in scope, but the
+// values are kept in sync deliberately.
+//
+// `accentText` is the readable-on-dark light azure used for numbers / labels.
+// `accentBg`   is the solid azure used as button background (white text on top).
 const COLORS = {
-  bg: "#1A1410",
-  card: "#241D17",
-  accent: "#FF6B35",
-  accentSoft: "#3D2618",
-  text: "#F5E9DF",
-  textMuted: "#B4A496",
-  success: "#06A77D",
+  bg: "#1A1C1E", // BrandColors.espresso (dark neutral surface)
+  card: "#22262A", // surfaceVariant on dark theme
+  accentText: "#9DCAFF", // BrandColors.azureLight — for streak number etc.
+  accentBg: "#0061A4", // BrandColors.azure — for CTA button background
+  accentSoft: "#00497D", // BrandColors.azureDark — pressed / taken state
+  text: "#E3E2E6", // onSurface dark
+  textMuted: "#C3C7CF", // onSurfaceVariant dark
+  success: "#06A77D", // BrandColors.success
 } as const;
 
 export function CreatinaWidget({
@@ -64,7 +72,7 @@ export function CreatinaWidget({
       <FlexWidget style={{ flexDirection: "row", alignItems: "center" }}>
         <TextWidget
           text={String(streak)}
-          style={{ fontSize: 32, fontWeight: "700", color: COLORS.accent }}
+          style={{ fontSize: 32, fontWeight: "700", color: COLORS.accentText }}
         />
         <TextWidget
           text={`  ${labels.streak}`}
@@ -84,7 +92,7 @@ export function CreatinaWidget({
           takenToday ? WIDGET_ACTION.openApp : WIDGET_ACTION.takeDose
         }
         style={{
-          backgroundColor: takenToday ? COLORS.accentSoft : COLORS.accent,
+          backgroundColor: takenToday ? COLORS.accentSoft : COLORS.accentBg,
           borderRadius: 12,
           paddingVertical: 10,
           paddingHorizontal: 12,
