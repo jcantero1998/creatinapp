@@ -68,7 +68,13 @@ export default function HomeScreen() {
           <View style={styles.titleRow}>
             <RNImage
               source={require("../../../assets/images/icon.png")}
-              style={styles.titleIcon}
+              // The user-provided artwork is a black monochrome silhouette,
+              // so we tint it with the surface text color to keep it legible
+              // on both light and dark themes.
+              style={[
+                styles.titleIcon,
+                { tintColor: theme.colors.onBackground },
+              ]}
               accessibilityIgnoresInvertColors
               accessibilityRole="image"
               accessibilityLabel={t("common.appName")}
@@ -205,7 +211,7 @@ const styles = StyleSheet.create({
   titleIcon: {
     width: 44,
     height: 44,
-    borderRadius: 10,
+    resizeMode: "contain",
   },
   streakCard: {
     alignItems: "center",
