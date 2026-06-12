@@ -74,9 +74,7 @@ export default function HomeScreen() {
             >
               {t("home.streakLabel")}
             </Text>
-            <Text
-              style={[styles.streakNumber, { color: BrandColors.creatine }]}
-            >
+            <Text style={[styles.streakNumber, { color: BrandColors.azure }]}>
               {home.currentStreak}
             </Text>
             <Text

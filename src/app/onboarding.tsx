@@ -36,7 +36,7 @@ interface Page {
 }
 
 const PAGES: Page[] = [
-  { i18nKey: "welcome", accent: BrandColors.creatine, icon: "💪" },
+  { i18nKey: "welcome", accent: BrandColors.azure, icon: "💪" },
   { i18nKey: "streak", accent: BrandColors.gold, icon: "🔥" },
   { i18nKey: "reminder", accent: BrandColors.water, icon: "⏰" },
   { i18nKey: "ready", accent: BrandColors.success, icon: "🚀" },
