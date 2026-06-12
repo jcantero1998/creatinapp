@@ -67,13 +67,22 @@ export default function HomeScreen() {
         >
           <View style={styles.titleRow}>
             <View
-              style={styles.titleIconBadge}
+              style={[
+                styles.titleIconBadge,
+                { backgroundColor: theme.colors.onBackground },
+              ]}
               accessibilityRole="image"
               accessibilityLabel={t("common.appName")}
             >
               <RNImage
                 source={require("../../../assets/images/icon.png")}
-                style={styles.titleIcon}
+                // The artwork is a black silhouette. We tint it with the
+                // background color so it stays the opposite of the badge:
+                // white-on-black in light mode, black-on-white in dark mode.
+                style={[
+                  styles.titleIcon,
+                  { tintColor: theme.colors.background },
+                ]}
                 accessibilityIgnoresInvertColors
               />
             </View>
@@ -210,7 +219,6 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
