@@ -6,37 +6,40 @@
  * user taps "Empezar" which marks onboarding as completed and triggers
  * the initial daily reminder + reminder seed.
  */
-import { router } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { router } from "expo-router";
+import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
-import { Button, Text, useTheme } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
+    NativeScrollEvent,
+    NativeSyntheticEvent,
+    ScrollView,
+    StyleSheet,
+    useWindowDimensions,
+    View,
+} from "react-native";
+import { Button, Text, useTheme } from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { BrandColors, Spacing } from '@/core/theme';
-import { upsertDailyReminder } from '@/data/repositories/reminders';
-import { scheduleDailyReminder, scheduleWaterReminder } from '@/services/notifications';
-import { requestPermissions } from '@/services/notifications';
-import { useSettingsStore } from '@/state/settings-store';
+import { BrandColors, Spacing } from "@/core/theme";
+import { upsertDailyReminder } from "@/data/repositories/reminders";
+import {
+    requestPermissions,
+    scheduleDailyReminder,
+    scheduleWaterReminder,
+} from "@/services/notifications";
+import { useSettingsStore } from "@/state/settings-store";
 
 interface Page {
-  i18nKey: 'welcome' | 'streak' | 'reminder' | 'ready';
+  i18nKey: "welcome" | "streak" | "reminder" | "ready";
   accent: string;
   icon: string;
 }
 
 const PAGES: Page[] = [
-  { i18nKey: 'welcome', accent: BrandColors.creatine, icon: '💪' },
-  { i18nKey: 'streak', accent: BrandColors.gold, icon: '🔥' },
-  { i18nKey: 'reminder', accent: BrandColors.water, icon: '⏰' },
-  { i18nKey: 'ready', accent: BrandColors.success, icon: '🚀' },
+  { i18nKey: "welcome", accent: BrandColors.creatine, icon: "💪" },
+  { i18nKey: "streak", accent: BrandColors.gold, icon: "🔥" },
+  { i18nKey: "reminder", accent: BrandColors.water, icon: "⏰" },
+  { i18nKey: "ready", accent: BrandColors.success, icon: "🚀" },
 ];
 
 export default function OnboardingScreen() {
@@ -49,16 +52,23 @@ export default function OnboardingScreen() {
   const reminderTime = useSettingsStore((s) => s.reminderTime);
   const waterEnabled = useSettingsStore((s) => s.waterReminderEnabled);
 
-  const onMomentum = useCallback(
+  const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const idx = Math.round(e.nativeEvent.contentOffset.x / width);
-      setPage(idx);
+      if (idx !== page && idx >= 0 && idx < PAGES.length) setPage(idx);
     },
-    [width],
+    [width, page],
   );
 
-  const scrollTo = useCallback(
-    (idx: number) => scrollRef.current?.scrollTo({ x: idx * width, animated: true }),
+  const goToPage = useCallback(
+    (idx: number) => {
+      const clamped = Math.max(0, Math.min(PAGES.length - 1, idx));
+      // Update state immediately: on web, onMomentumScrollEnd is unreliable
+      // after a programmatic scrollTo, so the dots / next button would
+      // otherwise get stuck on the previous page.
+      setPage(clamped);
+      scrollRef.current?.scrollTo({ x: clamped * width, animated: true });
+    },
     [width],
   );
 
@@ -67,32 +77,41 @@ export default function OnboardingScreen() {
     // Best-effort: seed reminder + ask permissions in the background.
     void (async () => {
       await requestPermissions().catch(() => false);
-      await upsertDailyReminder({ timeLocal: reminderTime, enabled: true }).catch(
-        () => undefined,
-      );
+      await upsertDailyReminder({
+        timeLocal: reminderTime,
+        enabled: true,
+      }).catch(() => undefined);
       await scheduleDailyReminder(reminderTime).catch(() => undefined);
       if (waterEnabled) {
         await scheduleWaterReminder(reminderTime).catch(() => undefined);
       }
     })();
-    router.replace('/(tabs)');
+    router.replace("/(tabs)");
   }, [completeOnboarding, reminderTime, waterEnabled]);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
-      <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
+      <SafeAreaView
+        style={styles.safe}
+        edges={["top", "bottom", "left", "right"]}
+      >
         <ScrollView
           ref={scrollRef}
           horizontal
           pagingEnabled
           showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={onMomentum}
+          onScroll={onScroll}
+          onMomentumScrollEnd={onScroll}
+          scrollEventThrottle={32}
           style={styles.pager}
         >
           {PAGES.map((p) => (
-            <View key={p.i18nKey} style={[styles.page, { width }]}> 
+            <View key={p.i18nKey} style={[styles.page, { width }]}>
               <Text style={styles.icon}>{p.icon}</Text>
-              <Text variant="headlineLarge" style={[styles.title, { color: p.accent }]}>
+              <Text
+                variant="headlineLarge"
+                style={[styles.title, { color: p.accent }]}
+              >
                 {t(`onboarding.${p.i18nKey}.title`)}
               </Text>
               <Text
@@ -113,7 +132,9 @@ export default function OnboardingScreen() {
                 styles.dot,
                 {
                   backgroundColor:
-                    i === page ? theme.colors.primary : theme.colors.outlineVariant,
+                    i === page
+                      ? theme.colors.primary
+                      : theme.colors.outlineVariant,
                   width: i === page ? 22 : 8,
                 },
               ]}
@@ -125,15 +146,19 @@ export default function OnboardingScreen() {
           {page < PAGES.length - 1 ? (
             <>
               <Button mode="text" onPress={onFinish}>
-                {t('common.skip')}
+                {t("common.skip")}
               </Button>
-              <Button mode="contained" onPress={() => scrollTo(page + 1)} style={styles.cta}>
-                {t('common.next')}
+              <Button
+                mode="contained"
+                onPress={() => goToPage(page + 1)}
+                style={styles.cta}
+              >
+                {t("common.next")}
               </Button>
             </>
           ) : (
             <Button mode="contained" onPress={onFinish} style={styles.ctaWide}>
-              {t('onboarding.ready.cta')}
+              {t("onboarding.ready.cta")}
             </Button>
           )}
         </View>
@@ -148,18 +173,18 @@ const styles = StyleSheet.create({
   pager: { flex: 1 },
   page: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: Spacing.four,
     gap: Spacing.three,
   },
   icon: { fontSize: 96 },
-  title: { textAlign: 'center', fontWeight: '800' },
-  body: { textAlign: 'center', maxWidth: 320 },
+  title: { textAlign: "center", fontWeight: "800" },
+  body: { textAlign: "center", maxWidth: 320 },
   dots: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     gap: 6,
     paddingVertical: Spacing.three,
   },
@@ -168,9 +193,9 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   actions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: Spacing.four,
     paddingBottom: Spacing.three,
   },

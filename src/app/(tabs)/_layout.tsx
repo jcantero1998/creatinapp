@@ -34,6 +34,19 @@ export default function TabsLayout() {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.outlineVariant,
         },
+        // Spanish labels like "Estadísticas" overflow the default tab
+        // item width on narrow viewports (e.g. the web preview).
+        // Shrink the font and drop horizontal padding so the label fits.
+        tabBarLabelStyle: {
+          fontSize: 10,
+          fontWeight: "600",
+          letterSpacing: -0.2,
+          marginTop: 2,
+        },
+        tabBarItemStyle: {
+          paddingHorizontal: 0,
+        },
+        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen

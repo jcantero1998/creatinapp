@@ -5,16 +5,22 @@
  * mutation to confirm the dose. UI components consume this through a
  * single hook to keep render logic clean.
  */
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { QK } from '@/core/query-client';
-import { listAllLogs } from '@/data/repositories/dose-logs';
-import { getProfile } from '@/data/repositories/profile';
-import { findDailyReminder } from '@/data/repositories/reminders';
-import { petStateFrom } from '@/domain/pet';
-import { bestStreak, currentStreak, takenToday, totalTaken } from '@/domain/streak';
+import { QK } from "@/core/query-client";
+import { listAllLogs } from "@/data/repositories/dose-logs";
+import { getProfile } from "@/data/repositories/profile";
+import { findDailyReminder } from "@/data/repositories/reminders";
+import { petStateFrom } from "@/domain/pet";
+import {
+    bestStreak,
+    currentStreak,
+    takenToday,
+    totalTaken,
+} from "@/domain/streak";
+import type { DoseLog } from "@/domain/types";
 
-import { takeDose, type TakeDoseResult } from './take-dose';
+import { takeDose, type TakeDoseResult } from "./take-dose";
 
 export function useHomeState() {
   const logsQuery = useQuery({
@@ -54,7 +60,14 @@ export function useTakeDose() {
   const qc = useQueryClient();
   return useMutation<TakeDoseResult, Error, { withWater?: boolean }>({
     mutationFn: ({ withWater } = {}) => takeDose({ withWater }),
-    onSuccess: async () => {
+    onSuccess: async (result) => {
+      // Eagerly write the new log into the cache so the UI reflects the
+      // change even if the underlying storage cannot persist (e.g. the
+      // web preview runs against an in-memory no-op SQLite stub).
+      qc.setQueryData<DoseLog[]>(QK.allLogs, (old = []) => {
+        const without = old.filter((l) => l.id !== result.log.id);
+        return [result.log, ...without];
+      });
       await Promise.all([
         qc.invalidateQueries({ queryKey: QK.allLogs }),
         qc.invalidateQueries({ queryKey: QK.profile }),

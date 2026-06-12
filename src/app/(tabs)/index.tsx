@@ -5,23 +5,23 @@
  * pet's mood and the big "Ya me la tomé" button. Everything lives in
  * `useHomeState` so this component stays declarative.
  */
-import { Stack } from 'expo-router';
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Stack } from "expo-router";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { ScrollView, StyleSheet, View } from "react-native";
 import {
-  Button,
-  Card,
-  ProgressBar,
-  Surface,
-  Text,
-  useTheme,
-} from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
+    Button,
+    Card,
+    ProgressBar,
+    Surface,
+    Text,
+    useTheme,
+} from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { BrandColors, Spacing } from '@/core/theme';
-import { messageIndexForDay } from '@/domain/pet';
-import { useHomeState, useTakeDose } from '@/features/home/use-home-state';
+import { BrandColors, Spacing } from "@/core/theme";
+import { messageIndexForDay } from "@/domain/pet";
+import { useHomeState, useTakeDose } from "@/features/home/use-home-state";
 
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -30,25 +30,34 @@ export default function HomeScreen() {
   const takeDose = useTakeDose();
 
   const petMessage = useMemo(() => {
-    const messages = (t(`pet.messages.${home.petState}`, { returnObjects: true }) as string[]) ?? [];
-    if (messages.length === 0) return '';
+    const messages =
+      (t(`pet.messages.${home.petState}`, {
+        returnObjects: true,
+      }) as string[]) ?? [];
+    if (messages.length === 0) return "";
     return messages[messageIndexForDay() % messages.length];
   }, [home.petState, t]);
 
-  const goalProgress = Math.min(1, home.currentStreak / Math.max(1, home.goalTargetDays));
+  const goalProgress = Math.min(
+    1,
+    home.currentStreak / Math.max(1, home.goalTargetDays),
+  );
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
         <ScrollView
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
         >
           <Text variant="headlineMedium" style={styles.greeting}>
-            {t('common.appName')}
+            {t("common.appName")}
           </Text>
-          <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
+          <Text
+            variant="bodyMedium"
+            style={{ color: theme.colors.onSurfaceVariant }}
+          >
             {petMessage}
           </Text>
 
@@ -56,29 +65,49 @@ export default function HomeScreen() {
             elevation={1}
             style={[
               styles.streakCard,
-              { backgroundColor: theme.colors.surface, borderColor: theme.colors.outlineVariant },
+              {
+                backgroundColor: theme.colors.surface,
+                borderColor: theme.colors.outlineVariant,
+              },
             ]}
           >
-            <Text variant="labelMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-              {t('home.streakLabel')}
+            <Text
+              variant="labelMedium"
+              style={{ color: theme.colors.onSurfaceVariant }}
+            >
+              {t("home.streakLabel")}
             </Text>
-            <Text style={[styles.streakNumber, { color: BrandColors.creatine }]}>
+            <Text
+              style={[styles.streakNumber, { color: BrandColors.creatine }]}
+            >
               {home.currentStreak}
             </Text>
-            <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant }}>
-              {t('home.streakDays', { count: home.currentStreak })}
+            <Text
+              variant="bodySmall"
+              style={{ color: theme.colors.onSurfaceVariant }}
+            >
+              {t("home.streakDays", { count: home.currentStreak })}
             </Text>
-            <Text variant="labelSmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: Spacing.one }}>
-              {t('home.bestStreak', { count: home.bestStreak })}
+            <Text
+              variant="labelSmall"
+              style={{
+                color: theme.colors.onSurfaceVariant,
+                marginTop: Spacing.one,
+              }}
+            >
+              {t("home.bestStreak", { count: home.bestStreak })}
             </Text>
           </Surface>
 
           <Card mode="contained" style={styles.card}>
             <Card.Content>
               <View style={styles.rowBetween}>
-                <Text variant="titleMedium">{t('stats.yearGoal')}</Text>
-                <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-                  {t('home.goalProgress', {
+                <Text variant="titleMedium">{t("stats.yearGoal")}</Text>
+                <Text
+                  variant="bodyMedium"
+                  style={{ color: theme.colors.onSurfaceVariant }}
+                >
+                  {t("home.goalProgress", {
                     current: home.currentStreak,
                     target: home.goalTargetDays,
                   })}
@@ -95,13 +124,24 @@ export default function HomeScreen() {
           <Card mode="contained" style={styles.card}>
             <Card.Content>
               <View style={styles.rowBetween}>
-                <Text variant="titleMedium">{t('home.nextDose')}</Text>
-                <Text variant="bodyLarge" style={{ color: theme.colors.onSurface }}>
-                  {home.nextDoseTime ?? '—'}
+                <Text variant="titleMedium">{t("home.nextDose")}</Text>
+                <Text
+                  variant="bodyLarge"
+                  style={{ color: theme.colors.onSurface }}
+                >
+                  {home.nextDoseTime ?? "—"}
                 </Text>
               </View>
-              <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: Spacing.one }}>
-                {home.takenToday ? t('home.tookItToday') : t('home.missedToday')}
+              <Text
+                variant="bodySmall"
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  marginTop: Spacing.one,
+                }}
+              >
+                {home.takenToday
+                  ? t("home.tookItToday")
+                  : t("home.missedToday")}
               </Text>
             </Card.Content>
           </Card>
@@ -109,15 +149,15 @@ export default function HomeScreen() {
           <View style={styles.ctaWrap}>
             <Button
               mode="contained"
-              icon={home.takenToday ? 'check-circle' : 'pill'}
+              icon={home.takenToday ? "check-circle" : "pill"}
               loading={takeDose.isPending}
               disabled={home.takenToday || takeDose.isPending}
-              onPress={() => takeDose.mutate({ withWater: true })}
+              onPress={() => takeDose.mutate({ withWater: false })}
               style={styles.ctaPrimary}
               contentStyle={styles.ctaPrimaryContent}
               labelStyle={styles.ctaPrimaryLabel}
             >
-              {home.takenToday ? t('home.tookItToday') : t('home.tookIt')}
+              {home.takenToday ? t("home.tookItToday") : t("home.tookIt")}
             </Button>
             <Button
               mode="outlined"
@@ -126,7 +166,7 @@ export default function HomeScreen() {
               onPress={() => takeDose.mutate({ withWater: true })}
               style={styles.ctaSecondary}
             >
-              {t('home.tookItWithWater')}
+              {t("home.tookItWithWater")}
             </Button>
           </View>
         </ScrollView>
@@ -143,9 +183,9 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingBottom: Spacing.six,
   },
-  greeting: { fontWeight: '700' },
+  greeting: { fontWeight: "700" },
   streakCard: {
-    alignItems: 'center',
+    alignItems: "center",
     padding: Spacing.four,
     borderRadius: 24,
     gap: Spacing.half,
@@ -153,14 +193,14 @@ const styles = StyleSheet.create({
   },
   streakNumber: {
     fontSize: 72,
-    fontWeight: '800',
+    fontWeight: "800",
     lineHeight: 80,
   },
   card: { borderRadius: 20 },
   rowBetween: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
   },
   progress: {
     height: 10,
@@ -173,6 +213,6 @@ const styles = StyleSheet.create({
   },
   ctaPrimary: { borderRadius: 16 },
   ctaPrimaryContent: { paddingVertical: Spacing.two },
-  ctaPrimaryLabel: { fontSize: 16, fontWeight: '700' },
+  ctaPrimaryLabel: { fontSize: 16, fontWeight: "700" },
   ctaSecondary: { borderRadius: 16 },
 });
