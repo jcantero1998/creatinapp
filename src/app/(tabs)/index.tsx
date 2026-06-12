@@ -1,9 +1,9 @@
 /**
  * Home tab — the heart of CreatinApp.
  *
- * Shows today's dose state, the current streak, the goal progress, the
- * pet's mood and the big "Ya me la tomé" button. Everything lives in
- * `useHomeState` so this component stays declarative.
+ * Shows today's dose state, the current streak, the goal progress, a
+ * motivational one-liner and the big "Ya me la tomé" button. Everything
+ * lives in `useHomeState` so this component stays declarative.
  */
 import { Stack } from "expo-router";
 import { useMemo } from "react";
@@ -20,7 +20,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BrandColors, Spacing } from "@/core/theme";
-import { messageIndexForDay } from "@/domain/pet";
+import { pickMessageForDay } from "@/domain/messages";
 import { useHomeState, useTakeDose } from "@/features/home/use-home-state";
 
 export default function HomeScreen() {
@@ -29,14 +29,11 @@ export default function HomeScreen() {
   const home = useHomeState();
   const takeDose = useTakeDose();
 
-  const petMessage = useMemo(() => {
-    const messages =
-      (t(`pet.messages.${home.petState}`, {
-        returnObjects: true,
-      }) as string[]) ?? [];
-    if (messages.length === 0) return "";
-    return messages[messageIndexForDay() % messages.length];
-  }, [home.petState, t]);
+  const motivationalMessage = useMemo(() => {
+    const pool =
+      (t(`messages.${home.mood}`, { returnObjects: true }) as string[]) ?? [];
+    return pickMessageForDay(pool);
+  }, [home.mood, t]);
 
   const goalProgress = Math.min(
     1,
@@ -58,7 +55,7 @@ export default function HomeScreen() {
             variant="bodyMedium"
             style={{ color: theme.colors.onSurfaceVariant }}
           >
-            {petMessage}
+            {motivationalMessage}
           </Text>
 
           <Surface

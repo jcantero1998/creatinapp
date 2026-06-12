@@ -7,19 +7,19 @@
  * Stays away from React: callers (TanStack mutations, settings screen)
  * import the functions directly.
  */
-import * as Notifications from 'expo-notifications';
+import * as Notifications from "expo-notifications";
 
-import { POLICE_SCHEDULE } from '@/domain/police';
-import i18n from '@/i18n';
+import { POLICE_SCHEDULE } from "@/domain/police";
+import i18n from "@/i18n";
 
-import { ACTION, CATEGORY, ensureCategories } from './categories';
-import { CHANNEL, ensureChannels } from './channels';
+import { ACTION, CATEGORY, ensureCategories } from "./categories";
+import { CHANNEL, ensureChannels } from "./channels";
 
 // Tag used to group reminders so we can cancel them as a unit.
 const SCHEDULED_TAGS = {
-  daily: 'creatina-daily-reminder',
-  water: 'creatina-water-reminder',
-  policePrefix: 'creatina-police-stage-',
+  daily: "creatina-daily-reminder",
+  water: "creatina-water-reminder",
+  policePrefix: "creatina-police-stage-",
 } as const;
 
 /** Foreground notification behaviour. Called once on app start. */
@@ -53,7 +53,7 @@ export async function initializeNotifications(): Promise<void> {
 }
 
 function parseTime(time: string): { hour: number; minute: number } {
-  const [hh, mm] = time.split(':').map((s) => parseInt(s, 10));
+  const [hh, mm] = time.split(":").map((s) => parseInt(s, 10));
   return {
     hour: Number.isFinite(hh) ? Math.max(0, Math.min(23, hh!)) : 9,
     minute: Number.isFinite(mm) ? Math.max(0, Math.min(59, mm!)) : 0,
@@ -61,16 +61,43 @@ function parseTime(time: string): { hour: number; minute: number } {
 }
 
 /**
- * Cancel and re-schedule the daily creatine reminder.
+ * Pick a funny one-liner from the i18n message pool. Used as the body
+ * of the daily reminder so the user gets a different vibe each time it
+ * is (re)scheduled.
+ *
+ * `mood` lets the caller bias the tone: 'good' / 'ok' / 'bad'. When not
+ * provided we union all three pools so any one might fire.
  */
-export async function scheduleDailyReminder(timeLocal: string): Promise<string> {
+function pickReminderBody(mood?: "good" | "ok" | "bad"): string {
+  const moods: Array<"good" | "ok" | "bad"> = mood
+    ? [mood]
+    : ["good", "ok", "bad"];
+  const pool = moods.flatMap((m) => {
+    const arr = i18n.t(`messages.${m}`, { returnObjects: true }) as unknown;
+    return Array.isArray(arr) ? (arr as string[]) : [];
+  });
+  if (pool.length === 0) return i18n.t("notifications.daily.body");
+  return pool[Math.floor(Math.random() * pool.length)]!;
+}
+
+/**
+ * Cancel and re-schedule the daily creatine reminder.
+ *
+ * Each rescheduling picks a fresh funny one-liner so the user does not
+ * see the exact same body every single day. The `mood` argument lets
+ * callers (e.g. the Home screen after `takeDose`) bias the tone.
+ */
+export async function scheduleDailyReminder(
+  timeLocal: string,
+  mood?: "good" | "ok" | "bad",
+): Promise<string> {
   await cancelByTag(SCHEDULED_TAGS.daily);
   const { hour, minute } = parseTime(timeLocal);
   const id = await Notifications.scheduleNotificationAsync({
     identifier: SCHEDULED_TAGS.daily,
     content: {
-      title: i18n.t('notifications.daily.title'),
-      body: i18n.t('notifications.daily.body'),
+      title: i18n.t("notifications.daily.title"),
+      body: pickReminderBody(mood),
       categoryIdentifier: CATEGORY.dose,
       data: { tag: SCHEDULED_TAGS.daily, action: ACTION.tookDose },
       sticky: true,
@@ -101,8 +128,8 @@ export async function scheduleWaterReminder(
   return Notifications.scheduleNotificationAsync({
     identifier: SCHEDULED_TAGS.water,
     content: {
-      title: i18n.t('notifications.water.title'),
-      body: i18n.t('notifications.water.body'),
+      title: i18n.t("notifications.water.title"),
+      body: i18n.t("notifications.water.body"),
       data: { tag: SCHEDULED_TAGS.water },
     },
     trigger: {
@@ -122,7 +149,9 @@ export async function scheduleWaterReminder(
  * `referenceDate` is the moment of the original reminder; the follow-ups
  * fire at `referenceDate + stage.delayMinutes`.
  */
-export async function schedulePoliceFollowups(referenceDate: Date = new Date()): Promise<void> {
+export async function schedulePoliceFollowups(
+  referenceDate: Date = new Date(),
+): Promise<void> {
   await cancelPoliceFollowups();
   const now = Date.now();
   for (const stage of POLICE_SCHEDULE) {
@@ -134,7 +163,7 @@ export async function schedulePoliceFollowups(referenceDate: Date = new Date()):
         title: i18n.t(stage.i18n.title),
         body: i18n.t(stage.i18n.body, { minutes: stage.delayMinutes }),
         categoryIdentifier: CATEGORY.dose,
-        data: { tag: 'police', stage: stage.index, action: ACTION.tookDose },
+        data: { tag: "police", stage: stage.index, action: ACTION.tookDose },
         sticky: false,
       },
       trigger: {
@@ -157,12 +186,17 @@ export async function cancelPoliceFollowups(): Promise<void> {
 
 /** Dismiss the daily reminder if it's currently displayed (e.g. on confirm). */
 export async function dismissDailyReminder(): Promise<void> {
-  await Notifications.dismissNotificationAsync(SCHEDULED_TAGS.daily).catch(() => undefined);
+  await Notifications.dismissNotificationAsync(SCHEDULED_TAGS.daily).catch(
+    () => undefined,
+  );
 }
 
 /** Cancel a scheduled notification by its tag. */
 async function cancelByTag(tag: string): Promise<void> {
-  await Notifications.cancelScheduledNotificationAsync(tag).catch(() => undefined);
+  await Notifications.cancelScheduledNotificationAsync(tag).catch(
+    () => undefined,
+  );
 }
 
 export { ACTION, CATEGORY, CHANNEL };
+

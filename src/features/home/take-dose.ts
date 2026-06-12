@@ -7,34 +7,39 @@
  *  1. Persist today's dose log as `taken`.
  *  2. Recompute current/best streak and persist them in the profile cache.
  *  3. Award XP for the dose + any streak-milestone bonus.
- *  4. Re-derive the pet state.
- *  5. Unlock any newly-earned achievements.
- *  6. Dismiss pending notifications + cancel Creatina Police follow-ups.
- *  7. Refresh the home-screen widget (best effort).
+ *  4. Unlock any newly-earned achievements.
+ *  5. Dismiss pending notifications + cancel Creatina Police follow-ups.
+ *  6. Refresh the home-screen widget (best effort).
  *
  * All steps are sequential but small and short — no need for transactions
  * in v1 (single-user, single-writer).
  */
-import { unlockMany } from '@/data/repositories/achievements';
-import { listAllLogs, takeTodaysDose } from '@/data/repositories/dose-logs';
 import {
-  addXp,
-  getProfile,
-  updateCachedStreaks,
-  updatePetState,
-} from '@/data/repositories/profile';
-import { computeAchievementProgress, newlyUnlocked } from '@/domain/achievements';
-import { streakBonusXp, xpForLog } from '@/domain/gamification';
-import { petStateFrom } from '@/domain/pet';
-import { bestStreak, currentStreak } from '@/domain/streak';
-import type { AchievementId, DoseLog, DoseSource } from '@/domain/types';
-import { listUnlockedAchievements } from '@/data/repositories/achievements';
+    listUnlockedAchievements,
+    unlockMany,
+} from "@/data/repositories/achievements";
+import { listAllLogs, takeTodaysDose } from "@/data/repositories/dose-logs";
 import {
-  cancelPoliceFollowups,
-  dismissDailyReminder,
-} from '@/services/notifications';
+    addXp,
+    getProfile,
+    updateCachedStreaks,
+} from "@/data/repositories/profile";
+import { findDailyReminder } from "@/data/repositories/reminders";
+import {
+    computeAchievementProgress,
+    newlyUnlocked,
+} from "@/domain/achievements";
+import { streakBonusXp, xpForLog } from "@/domain/gamification";
+import { moodFromAdherence } from "@/domain/messages";
+import { bestStreak, currentStreak } from "@/domain/streak";
+import type { AchievementId, DoseLog, DoseSource } from "@/domain/types";
+import {
+    cancelPoliceFollowups,
+    dismissDailyReminder,
+    scheduleDailyReminder,
+} from "@/services/notifications";
 
-import { refreshWidget } from '@/services/widget';
+import { refreshWidget } from "@/services/widget";
 
 export interface TakeDoseResult {
   log: DoseLog;
@@ -44,14 +49,16 @@ export interface TakeDoseResult {
   newAchievements: AchievementId[];
 }
 
-export async function takeDose(options: {
-  withWater?: boolean;
-  source?: DoseSource;
-} = {}): Promise<TakeDoseResult> {
+export async function takeDose(
+  options: {
+    withWater?: boolean;
+    source?: DoseSource;
+  } = {},
+): Promise<TakeDoseResult> {
   // 1. Persist the dose.
   const log = await takeTodaysDose({
     withWater: options.withWater,
-    source: options.source ?? 'manual',
+    source: options.source ?? "manual",
   });
 
   // 2. Recompute streaks from the full log history.
@@ -66,11 +73,7 @@ export async function takeDose(options: {
   const xpGained = doseXp + bonusXp;
   if (xpGained > 0) await addXp(xpGained);
 
-  // 4. Pet state from recent adherence.
-  const pet = petStateFrom(allLogs);
-  await updatePetState(pet);
-
-  // 5. Achievements.
+  // 4. Achievements.
   const previouslyUnlocked = await listUnlockedAchievements();
   const progress = computeAchievementProgress(allLogs);
   const newIds = newlyUnlocked(
@@ -79,11 +82,20 @@ export async function takeDose(options: {
   );
   if (newIds.length > 0) await unlockMany(newIds);
 
-  // 6. Notifications: dismiss daily + cancel police escalation.
+  // 5. Notifications: dismiss today's daily + cancel police escalation,
+  // then re-arm tomorrow's daily reminder with a fresh funny one-liner
+  // biased by the user's current adherence mood.
   await dismissDailyReminder();
   await cancelPoliceFollowups();
+  const reminder = await findDailyReminder().catch(() => null);
+  if (reminder?.enabled) {
+    const mood = moodFromAdherence(allLogs);
+    await scheduleDailyReminder(reminder.timeLocal, mood).catch(
+      () => undefined,
+    );
+  }
 
-  // 7. Widget — best effort, never block the result on widget IO.
+  // 6. Widget — best effort, never block the result on widget IO.
   refreshWidget().catch(() => undefined);
 
   // Re-read profile for consistency in caller (e.g. UI).

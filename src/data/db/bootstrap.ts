@@ -8,10 +8,10 @@
  * Schema migrations beyond v1 should switch to drizzle-kit generated
  * migrations (see README "Database migrations" section).
  */
-import { sql } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
 
-import { db, sqliteDb } from './client';
-import { profile, supplements } from './schema';
+import { db, sqliteDb } from "./client";
+import { profile, supplements } from "./schema";
 
 const SCHEMA_DDL = [
   `CREATE TABLE IF NOT EXISTS supplements (
@@ -49,7 +49,6 @@ const SCHEMA_DDL = [
   `CREATE TABLE IF NOT EXISTS profile (
     id TEXT PRIMARY KEY NOT NULL,
     xp INTEGER NOT NULL DEFAULT 0,
-    pet_state TEXT NOT NULL DEFAULT 'normal',
     goal_target_days INTEGER NOT NULL DEFAULT 365,
     timezone TEXT NOT NULL DEFAULT 'UTC',
     best_streak INTEGER NOT NULL DEFAULT 0,
@@ -58,8 +57,8 @@ const SCHEMA_DDL = [
   );`,
 ];
 
-export const CREATINE_SUPPLEMENT_ID = 'creatine-default';
-export const PROFILE_ID = 'me';
+export const CREATINE_SUPPLEMENT_ID = "creatine-default";
+export const PROFILE_ID = "me";
 
 /** Run schema + seed. Resolves once the DB is ready to serve repositories. */
 export async function bootstrapDatabase(): Promise<void> {
@@ -81,7 +80,7 @@ export async function bootstrapDatabase(): Promise<void> {
     .insert(supplements)
     .values({
       id: CREATINE_SUPPLEMENT_ID,
-      name: 'Creatina',
+      name: "Creatina",
       active: true,
       createdAt: now,
       updatedAt: now,
@@ -94,7 +93,6 @@ export async function bootstrapDatabase(): Promise<void> {
     .values({
       id: PROFILE_ID,
       xp: 0,
-      petState: 'normal',
       goalTargetDays: 365,
       timezone: getTimezone(),
       bestStreak: 0,
@@ -106,9 +104,9 @@ export async function bootstrapDatabase(): Promise<void> {
 
 function getTimezone(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   } catch {
-    return 'UTC';
+    return "UTC";
   }
 }
 
@@ -118,4 +116,4 @@ export function nowIso(): string {
 }
 
 /** Suppress unused-export warning when only the SQL is consulted. */
-export const __schemaDdl = sql.raw(SCHEMA_DDL.join('\n'));
+export const __schemaDdl = sql.raw(SCHEMA_DDL.join("\n"));

@@ -86,19 +86,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="pet"
-        options={{
-          title: t("tabs.pet"),
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons
-              name="emoticon-happy"
-              color={color}
-              size={size}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="settings"
         options={{
           title: t("tabs.settings"),

@@ -22,7 +22,7 @@
     },
     "streak": {
       "title": "Construye tu racha",
-      "body": "Cada día que registras tu toma, tu mascota se pone más fuerte. Cada día que faltas, se debilita."
+      "body": "Cada día que registras tu toma sumas a la racha. Si fallas un día, vuelta a empezar."
     },
     "reminder": {
       "title": "Recordatorio diario",
@@ -38,7 +38,6 @@
     "home": "Hoy",
     "stats": "Estadísticas",
     "achievements": "Logros",
-    "pet": "Mascota",
     "settings": "Ajustes"
   },
   "home": {
@@ -51,10 +50,7 @@
     "tookItWithWater": "Tomada con agua",
     "tookItToday": "¡Hecho hoy!",
     "missedToday": "Aún no la has tomado",
-    "goalProgress": "{{current}} / {{target}} días",
-    "petGreetingStrong": "¡Tus músculos te lo agradecen!",
-    "petGreetingNormal": "Hoy toca rellenar los depósitos.",
-    "petGreetingWeak": "Tus músculos me están esperando..."
+    "goalProgress": "{{current}} / {{target}} días"
   },
   "stats": {
     "title": "Estadísticas",
@@ -80,37 +76,27 @@
       "waterMaster": { "title": "Hidratado", "description": "Toma la creatina con agua 30 veces." }
     }
   },
-  "pet": {
-    "title": "Tu mascota",
-    "level": "Nivel: {{level}}",
-    "xp": "{{current}} / {{next}} XP",
-    "states": {
-      "strong": "Fuerte y feliz",
-      "normal": "Tirando para arriba",
-      "weak": "Flacucha y triste"
-    },
-    "messages": {
-      "strong": [
-        "¡Tus músculos te lo agradecen!",
-        "Estás imparable, sigue así.",
-        "Arnold estaría orgulloso."
-      ],
-      "normal": [
-        "Hoy toca rellenar los depósitos.",
-        "Vamos, una dosis más.",
-        "No bajes el ritmo ahora."
-      ],
-      "weak": [
-        "Tus músculos me están esperando...",
-        "Tus depósitos de fosfocreatina están decepcionados.",
-        "Arnold no estaría orgulloso."
-      ]
-    },
-    "levels": {
-      "novato": "Novato",
-      "natural_plus": "Natural Plus",
-      "monstruo": "Monstruo del Gym"
-    }
+  "messages": {
+    "good": [
+      "¡Tus músculos te lo agradecen!",
+      "Estás imparable, sigue así.",
+      "Arnold estaría orgulloso."
+    ],
+    "ok": [
+      "Hoy toca rellenar los depósitos.",
+      "Vamos, una dosis más.",
+      "No bajes el ritmo ahora."
+    ],
+    "bad": [
+      "Tus músculos me están esperando...",
+      "Tus depósitos de fosfocreatina están decepcionados.",
+      "Arnold no estaría orgulloso."
+    ]
+  },
+  "levels": {
+    "novato": "Novato",
+    "natural_plus": "Natural Plus",
+    "monstruo": "Monstruo del Gym"
   },
   "settings": {
     "title": "Ajustes",

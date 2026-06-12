@@ -11,12 +11,12 @@ import { QK } from "@/core/query-client";
 import { listAllLogs } from "@/data/repositories/dose-logs";
 import { getProfile } from "@/data/repositories/profile";
 import { findDailyReminder } from "@/data/repositories/reminders";
-import { petStateFrom } from "@/domain/pet";
+import { moodFromAdherence } from "@/domain/messages";
 import {
-    bestStreak,
-    currentStreak,
-    takenToday,
-    totalTaken,
+  bestStreak,
+  currentStreak,
+  takenToday,
+  totalTaken,
 } from "@/domain/streak";
 import type { DoseLog } from "@/domain/types";
 
@@ -49,7 +49,7 @@ export function useHomeState() {
     bestStreak: bestStreak(logs),
     takenToday: takenToday(logs),
     totalTaken: totalTaken(logs),
-    petState: petStateFrom(logs),
+    mood: moodFromAdherence(logs),
     nextDoseTime: reminder?.enabled ? reminder.timeLocal : null,
     goalTargetDays: profile?.goalTargetDays ?? 365,
   };
@@ -69,8 +69,8 @@ export function useTakeDose() {
       // triggers an immediate refetch which, in the web stub, returns
       // an empty array and overwrites the optimistic update above. On
       // native the data is already on disk, so a refetch is redundant.
-      // The streak, takenToday and pet state are computed from this
-      // logs array, so keeping it accurate is enough.
+      // The streak, takenToday and mood are computed from this logs
+      // array, so keeping it accurate is enough.
       qc.setQueryData<DoseLog[]>(QK.allLogs, (old = []) => {
         const without = old.filter((l) => l.id !== result.log.id);
         return [result.log, ...without];

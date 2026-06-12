@@ -13,10 +13,10 @@ export type IsoDate = string;
 export type IsoTimestamp = string;
 
 /** Status of a scheduled dose. */
-export type DoseStatus = 'pending' | 'taken' | 'skipped';
+export type DoseStatus = "pending" | "taken" | "skipped";
 
 /** Where a dose was registered from. */
-export type DoseSource = 'manual' | 'widget' | 'notification' | 'sync';
+export type DoseSource = "manual" | "widget" | "notification" | "sync";
 
 /** Weekday encoded as 0 (Sunday) ... 6 (Saturday). */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -61,8 +61,6 @@ export interface Reminder {
 export interface Profile {
   /** XP earned across the whole history. */
   xp: number;
-  /** Current pet visual state. */
-  petState: PetState;
   /** Days target for the 365-day goal (customisable). */
   goalTargetDays: number;
   /** IANA timezone. */
@@ -78,18 +76,15 @@ export interface Profile {
   updatedAt: IsoTimestamp;
 }
 
-/** Pet visual state derived from recent adherence. */
-export type PetState = 'strong' | 'normal' | 'weak';
-
 /** Stable identifiers for all achievements that can be unlocked. */
 export type AchievementId =
-  | 'streak7'
-  | 'streak30'
-  | 'streak100'
-  | 'streak365'
-  | 'firstDose'
-  | 'earlyBird'
-  | 'waterMaster';
+  | "streak7"
+  | "streak30"
+  | "streak100"
+  | "streak365"
+  | "firstDose"
+  | "earlyBird"
+  | "waterMaster";
 
 /** A user-side record of an unlocked achievement. */
 export interface UserAchievement {
@@ -98,7 +93,7 @@ export interface UserAchievement {
 }
 
 /** Stable ids for gamification levels. */
-export type LevelId = 'novato' | 'natural_plus' | 'monstruo';
+export type LevelId = "novato" | "natural_plus" | "monstruo";
 
 /** Result of computing the current level from XP. */
 export interface LevelInfo {

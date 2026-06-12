@@ -16,17 +16,17 @@
 
 /** Re-export the same constants as the native module so consumers compile. */
 export const CATEGORY = {
-  dose: 'creatina-dose',
+  dose: "creatina-dose",
 } as const;
 
 export const ACTION = {
-  tookDose: 'creatina-took',
+  tookDose: "creatina-took",
 } as const;
 
 export const CHANNEL = {
-  daily: 'creatina-daily',
-  police: 'creatina-police',
-  water: 'creatina-water',
+  daily: "creatina-daily",
+  police: "creatina-police",
+  water: "creatina-water",
 } as const;
 
 export function configureForeground(): void {
@@ -43,8 +43,11 @@ export async function initializeNotifications(): Promise<void> {
   // no-op on web
 }
 
-export async function scheduleDailyReminder(_timeLocal: string): Promise<string> {
-  return 'web-stub-daily';
+export async function scheduleDailyReminder(
+  _timeLocal: string,
+  _mood?: "good" | "ok" | "bad",
+): Promise<string> {
+  return "web-stub-daily";
 }
 
 export async function scheduleWaterReminder(
@@ -54,7 +57,9 @@ export async function scheduleWaterReminder(
   return null;
 }
 
-export async function schedulePoliceFollowups(_referenceDate: Date = new Date()): Promise<void> {
+export async function schedulePoliceFollowups(
+  _referenceDate: Date = new Date(),
+): Promise<void> {
   // no-op
 }
 
