@@ -66,26 +66,19 @@ export default function HomeScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.titleRow}>
-            <View
+            <RNImage
+              source={require("../../../assets/images/icon.png")}
+              // The artwork is a black silhouette; tinting it with the
+              // foreground color keeps it visible on both light and dark
+              // themes without needing a backing badge.
               style={[
-                styles.titleIconBadge,
-                { backgroundColor: theme.colors.onBackground },
+                styles.titleIcon,
+                { tintColor: theme.colors.onBackground },
               ]}
+              accessibilityIgnoresInvertColors
               accessibilityRole="image"
               accessibilityLabel={t("common.appName")}
-            >
-              <RNImage
-                source={require("../../../assets/images/icon.png")}
-                // The artwork is a black silhouette. We tint it with the
-                // background color so it stays the opposite of the badge:
-                // white-on-black in light mode, black-on-white in dark mode.
-                style={[
-                  styles.titleIcon,
-                  { tintColor: theme.colors.background },
-                ]}
-                accessibilityIgnoresInvertColors
-              />
-            </View>
+            />
             <Text variant="headlineMedium" style={styles.greeting}>
               {t("common.appName")}
             </Text>
@@ -215,16 +208,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.two,
   },
-  titleIconBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   titleIcon: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     resizeMode: "contain",
   },
   streakCard: {
