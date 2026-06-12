@@ -8,7 +8,7 @@
 import { Stack } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Image as RNImage, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import {
     Button,
     Card,
@@ -65,24 +65,9 @@ export default function HomeScreen() {
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.titleRow}>
-            <RNImage
-              source={require("../../../assets/images/icon.png")}
-              // The artwork is a black silhouette; tinting it with the
-              // foreground color keeps it visible on both light and dark
-              // themes without needing a backing badge.
-              style={[
-                styles.titleIcon,
-                { tintColor: theme.colors.onBackground },
-              ]}
-              accessibilityIgnoresInvertColors
-              accessibilityRole="image"
-              accessibilityLabel={t("common.appName")}
-            />
-            <Text variant="headlineMedium" style={styles.greeting}>
-              {t("common.appName")}
-            </Text>
-          </View>
+          <Text variant="headlineMedium" style={styles.greeting}>
+            {t("common.appName")}
+          </Text>
           <Text
             variant="bodyMedium"
             style={{ color: theme.colors.onSurfaceVariant }}
@@ -203,16 +188,6 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.six,
   },
   greeting: { fontWeight: "700" },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.two,
-  },
-  titleIcon: {
-    width: 40,
-    height: 40,
-    resizeMode: "contain",
-  },
   streakCard: {
     alignItems: "center",
     padding: Spacing.four,
