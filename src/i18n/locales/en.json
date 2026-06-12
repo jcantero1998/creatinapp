@@ -16,12 +16,30 @@
     "now": "Now"
   },
   "onboarding": {
-    "welcome": { "title": "Welcome to CreatinApp", "body": "Your buddy to never skip creatine again." },
-    "streak": { "title": "Build your streak", "body": "Each day you log adds to your streak. Miss a day and you start over." },
-    "reminder": { "title": "Daily reminder", "body": "We'll ping you at your chosen time. If you ignore us, the Creatine Police shows up." },
-    "ready": { "title": "Ready?", "body": "Goal: 365 days in a row. Let's go.", "cta": "Start" }
+    "welcome": {
+      "title": "Welcome to CreatinApp",
+      "body": "Your buddy to never skip creatine again."
+    },
+    "streak": {
+      "title": "Build your streak",
+      "body": "Each day you log adds to your streak. Miss a day and you start over."
+    },
+    "reminder": {
+      "title": "Daily reminder",
+      "body": "We'll ping you at your chosen time. If you ignore us, the Creatine Police shows up."
+    },
+    "ready": {
+      "title": "Ready?",
+      "body": "Goal: 365 days in a row. Let's go.",
+      "cta": "Start"
+    }
   },
-  "tabs": { "home": "Today", "stats": "Stats", "achievements": "Achievements", "settings": "Settings" },
+  "tabs": {
+    "home": "Today",
+    "stats": "Stats",
+    "achievements": "Achievements",
+    "settings": "Settings"
+  },
   "home": {
     "streakLabel": "Current streak",
     "streakDays_one": "{{count}} day",
@@ -34,7 +52,15 @@
     "missedToday": "Not taken yet",
     "goalProgress": "{{current}} / {{target}} days"
   },
-  "stats": { "title": "Stats", "monthlyAdherence": "Monthly adherence", "adherenceValue": "{{value}}%", "daysCompleted": "Days completed", "daysMissed": "Days missed", "yearGoal": "365-day goal", "yearProgress": "{{current}} of 365" },
+  "stats": {
+    "title": "Stats",
+    "monthlyAdherence": "Monthly adherence",
+    "adherenceValue": "{{value}}%",
+    "daysCompleted": "Days completed",
+    "daysMissed": "Days missed",
+    "yearGoal": "365-day goal",
+    "yearProgress": "{{current}} of 365"
+  },
   "achievements": {
     "title": "Achievements",
     "unlocked": "Unlocked",
@@ -42,12 +68,30 @@
     "progress": "{{current}} / {{target}}",
     "items": {
       "streak7": { "title": "First week", "description": "7 days in a row." },
-      "streak30": { "title": "A month of grit", "description": "30 days in a row." },
-      "streak100": { "title": "Triple digit", "description": "100 days. You're a machine." },
-      "streak365": { "title": "Full year", "description": "365 days in a row. Living legend." },
-      "firstDose": { "title": "First scoop", "description": "Log your first dose." },
-      "earlyBird": { "title": "Early bird", "description": "Take it before 9am, 5 times." },
-      "waterMaster": { "title": "Hydrated", "description": "Take it with water 30 times." }
+      "streak30": {
+        "title": "A month of grit",
+        "description": "30 days in a row."
+      },
+      "streak100": {
+        "title": "Triple digit",
+        "description": "100 days. You're a machine."
+      },
+      "streak365": {
+        "title": "Full year",
+        "description": "365 days in a row. Living legend."
+      },
+      "firstDose": {
+        "title": "First scoop",
+        "description": "Log your first dose."
+      },
+      "earlyBird": {
+        "title": "Early bird",
+        "description": "Take it before 9am, 5 times."
+      },
+      "waterMaster": {
+        "title": "Hydrated",
+        "description": "Take it with water 30 times."
+      }
     }
   },
   "messages": {
@@ -65,6 +109,13 @@
       "Your muscles are waiting...",
       "Your phosphocreatine stores are disappointed.",
       "Arnold would not be proud."
+    ],
+    "justTaken": [
+      "Nice! Your phosphocreatine stores are back in business.",
+      "One more day banked. Tomorrow, another round.",
+      "That's it. Your muscles thank you.",
+      "Today's a win. See you tomorrow, no excuses.",
+      "Unstoppable. Keep it up."
     ]
   },
   "levels": {
@@ -74,12 +125,37 @@
   },
   "settings": {
     "title": "Settings",
-    "reminder": { "section": "Daily reminder", "time": "Reminder time", "enabled": "Enabled" },
-    "water": { "section": "Water", "enabled": "Remind me to drink water", "description": "We'll prompt you to take it with a glass of water." },
-    "police": { "section": "Creatine Police", "enabled": "Creatine Police mode", "description": "If you don't confirm, we chase you with progressively dramatic notifications until you give in." },
-    "goal": { "section": "Goal", "target": "Target days", "current": "Day {{current}} of {{target}}" },
-    "data": { "section": "Data", "export": "Export data", "clear": "Clear history", "clearConfirm": "Sure? This wipes your streak and history." },
-    "about": { "section": "About", "version": "Version {{version}}", "credits": "Made with creatine and coffee." }
+    "reminder": {
+      "section": "Daily reminder",
+      "time": "Reminder time",
+      "enabled": "Enabled"
+    },
+    "water": {
+      "section": "Water",
+      "enabled": "Remind me to drink water",
+      "description": "We'll prompt you to take it with a glass of water."
+    },
+    "police": {
+      "section": "Creatine Police",
+      "enabled": "Creatine Police mode",
+      "description": "If you don't confirm, we chase you with progressively dramatic notifications until you give in."
+    },
+    "goal": {
+      "section": "Goal",
+      "target": "Target days",
+      "current": "Day {{current}} of {{target}}"
+    },
+    "data": {
+      "section": "Data",
+      "export": "Export data",
+      "clear": "Clear history",
+      "clearConfirm": "Sure? This wipes your streak and history."
+    },
+    "about": {
+      "section": "About",
+      "version": "Version {{version}}",
+      "credits": "Made with creatine and coffee."
+    }
   },
   "notifications": {
     "channels": {
@@ -102,10 +178,22 @@
       "body": "A big glass so creatine does its magic."
     },
     "police": {
-      "stage1": { "title": "Hey, what about creatine?", "body": "You haven't confirmed today's dose yet." },
-      "stage2": { "title": "Your muscles are asking about you", "body": "{{minutes}} minutes without confirming. All good?" },
-      "stage3": { "title": "Phosphocreatine stores are disappointed", "body": "This is getting serious. Take your dose!" },
-      "stage4": { "title": "Arnold would not be proud", "body": "Last chance before you break the streak." }
+      "stage1": {
+        "title": "Hey, what about creatine?",
+        "body": "You haven't confirmed today's dose yet."
+      },
+      "stage2": {
+        "title": "Your muscles are asking about you",
+        "body": "{{minutes}} minutes without confirming. All good?"
+      },
+      "stage3": {
+        "title": "Phosphocreatine stores are disappointed",
+        "body": "This is getting serious. Take your dose!"
+      },
+      "stage4": {
+        "title": "Arnold would not be proud",
+        "body": "Last chance before you break the streak."
+      }
     }
   },
   "widget": {

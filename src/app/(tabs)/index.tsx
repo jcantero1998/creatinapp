@@ -30,10 +30,16 @@ export default function HomeScreen() {
   const takeDose = useTakeDose();
 
   const motivationalMessage = useMemo(() => {
-    const pool =
-      (t(`messages.${home.mood}`, { returnObjects: true }) as string[]) ?? [];
+    // Once today's dose is confirmed we celebrate the win instead of
+    // nagging with the mood-based copy ("...are disappointed", etc.).
+    // The mood pool comes back automatically tomorrow when `takenToday`
+    // flips to false again.
+    const key = home.takenToday
+      ? "messages.justTaken"
+      : `messages.${home.mood}`;
+    const pool = (t(key, { returnObjects: true }) as string[]) ?? [];
     return pickMessageForDay(pool);
-  }, [home.mood, t]);
+  }, [home.mood, home.takenToday, t]);
 
   const goalProgress = Math.min(
     1,

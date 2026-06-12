@@ -67,13 +67,34 @@
     "locked": "Bloqueado",
     "progress": "{{current}} / {{target}}",
     "items": {
-      "streak7": { "title": "Primera semana", "description": "7 días seguidos sin fallar." },
-      "streak30": { "title": "Un mes de constancia", "description": "30 días seguidos sin fallar." },
-      "streak100": { "title": "Triple dígito", "description": "100 días seguidos. Eres una máquina." },
-      "streak365": { "title": "Un año entero", "description": "365 días seguidos. Leyenda viva." },
-      "firstDose": { "title": "Bautismo creatínico", "description": "Registra tu primera dosis." },
-      "earlyBird": { "title": "Madrugador", "description": "Toma la creatina antes de las 9:00, 5 veces." },
-      "waterMaster": { "title": "Hidratado", "description": "Toma la creatina con agua 30 veces." }
+      "streak7": {
+        "title": "Primera semana",
+        "description": "7 días seguidos sin fallar."
+      },
+      "streak30": {
+        "title": "Un mes de constancia",
+        "description": "30 días seguidos sin fallar."
+      },
+      "streak100": {
+        "title": "Triple dígito",
+        "description": "100 días seguidos. Eres una máquina."
+      },
+      "streak365": {
+        "title": "Un año entero",
+        "description": "365 días seguidos. Leyenda viva."
+      },
+      "firstDose": {
+        "title": "Bautismo creatínico",
+        "description": "Registra tu primera dosis."
+      },
+      "earlyBird": {
+        "title": "Madrugador",
+        "description": "Toma la creatina antes de las 9:00, 5 veces."
+      },
+      "waterMaster": {
+        "title": "Hidratado",
+        "description": "Toma la creatina con agua 30 veces."
+      }
     }
   },
   "messages": {
@@ -91,6 +112,13 @@
       "Tus músculos me están esperando...",
       "Tus depósitos de fosfocreatina están decepcionados.",
       "Arnold no estaría orgulloso."
+    ],
+    "justTaken": [
+      "¡Bien hecho! Tus depósitos de fosfocreatina vuelven a la vida.",
+      "Otro día en el banco. Mañana, otro round.",
+      "Eso es. Tus músculos te lo agradecen.",
+      "Hoy ganamos. Vuelve mañana sin falta.",
+      "Imparable. Sigue así."
     ]
   },
   "levels": {
