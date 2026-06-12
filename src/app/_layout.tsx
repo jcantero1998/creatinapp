@@ -21,11 +21,15 @@ import { PaperProvider } from "react-native-paper";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { queryClient } from "@/core/query-client";
+import { installWebWarningFilter } from "@/core/silence-web-warnings";
 import { darkTheme, lightTheme } from "@/core/theme";
 import { bootstrapDatabase } from "@/data/db/bootstrap";
 import "@/i18n";
 import { initializeNotifications } from "@/services/notifications";
 import { registerWidgetHandler } from "@/services/widget";
+
+// Silence noisy RN Web deprecation warnings before anything else mounts.
+installWebWarningFilter();
 
 export default function RootLayout() {
   const scheme = useColorScheme();
