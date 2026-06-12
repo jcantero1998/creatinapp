@@ -33,6 +33,12 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.outlineVariant,
+          // Make room for the icon + label so descenders (g, j) in
+          // Spanish labels like "Logros" / "Ajustes" aren't clipped on
+          // web, where the default tab height is smaller than native.
+          height: 64,
+          paddingTop: 6,
+          paddingBottom: 8,
         },
         // Spanish labels like "Estadísticas" overflow the default tab
         // item width on narrow viewports (e.g. the web preview).
@@ -41,7 +47,6 @@ export default function TabsLayout() {
           fontSize: 10,
           fontWeight: "600",
           letterSpacing: -0.2,
-          marginTop: 2,
         },
         tabBarItemStyle: {
           paddingHorizontal: 0,

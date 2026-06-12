@@ -64,12 +64,21 @@ export function useTakeDose() {
       // Eagerly write the new log into the cache so the UI reflects the
       // change even if the underlying storage cannot persist (e.g. the
       // web preview runs against an in-memory no-op SQLite stub).
+      //
+      // IMPORTANT: do NOT invalidate QK.allLogs here. Invalidation
+      // triggers an immediate refetch which, in the web stub, returns
+      // an empty array and overwrites the optimistic update above. On
+      // native the data is already on disk, so a refetch is redundant.
+      // The streak, takenToday and pet state are computed from this
+      // logs array, so keeping it accurate is enough.
       qc.setQueryData<DoseLog[]>(QK.allLogs, (old = []) => {
         const without = old.filter((l) => l.id !== result.log.id);
         return [result.log, ...without];
       });
+      // Profile (XP) and achievements live in their own tables; invalidate
+      // those so a real DB refetches them. On web they refetch to empty,
+      // which is the same as their initial state - no harm done.
       await Promise.all([
-        qc.invalidateQueries({ queryKey: QK.allLogs }),
         qc.invalidateQueries({ queryKey: QK.profile }),
         qc.invalidateQueries({ queryKey: QK.achievements }),
       ]);
