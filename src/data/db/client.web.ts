@@ -17,19 +17,21 @@
  * thanks to the `.web.ts` resolution suffix; native builds keep using
  * the real expo-sqlite client.
  */
-import { drizzle } from 'drizzle-orm/sqlite-proxy';
+import { drizzle } from "drizzle-orm/sqlite-proxy";
 
-import * as schema from './schema';
+import * as schema from "./schema";
 
-export const DATABASE_NAME = 'creatinapp.db';
+export const DATABASE_NAME = "creatinapp.db";
 
 let stubWarned = false;
 function warnStubOnce(): void {
   if (stubWarned) return;
   stubWarned = true;
+  // Use `info` (not `warn`) so the message doesn't add to the warning
+  // count: this is expected behaviour on web, not a problem to fix.
   // eslint-disable-next-line no-console
-  console.warn(
-    '[client.web] Running with SQLite stub. Data will NOT persist; the web preview only validates UI / navigation / i18n.',
+  console.info(
+    "[client.web] Running with SQLite stub. Data will NOT persist; the web preview only validates UI / navigation / i18n.",
   );
 }
 
@@ -37,7 +39,7 @@ function warnStubOnce(): void {
 async function noopDriver(
   _sql: string,
   _params: unknown[],
-  _method: 'run' | 'all' | 'values' | 'get',
+  _method: "run" | "all" | "values" | "get",
 ): Promise<{ rows: unknown[] }> {
   warnStubOnce();
   return { rows: [] };
@@ -68,11 +70,17 @@ export const sqliteDb = {
     warnStubOnce();
     return { lastInsertRowId: 0, changes: 0 };
   },
-  async getAllAsync<T = unknown>(_sql: string, ..._args: unknown[]): Promise<T[]> {
+  async getAllAsync<T = unknown>(
+    _sql: string,
+    ..._args: unknown[]
+  ): Promise<T[]> {
     warnStubOnce();
     return [];
   },
-  async getFirstAsync<T = unknown>(_sql: string, ..._args: unknown[]): Promise<T | null> {
+  async getFirstAsync<T = unknown>(
+    _sql: string,
+    ..._args: unknown[]
+  ): Promise<T | null> {
     warnStubOnce();
     return null;
   },
@@ -86,3 +94,4 @@ export const sqliteDb = {
 };
 
 export { schema };
+

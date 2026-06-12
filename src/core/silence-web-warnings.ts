@@ -13,17 +13,21 @@
  *
  * Errors are never filtered.
  */
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
 const WEB_DEPRECATION_PATTERNS: ReadonlyArray<RegExp> = [
-  // RN Web 0.19+ moved these props onto `style`. Paper/navigation still
-  // pass them as top-level props, so we get a warning per mount.
+  // RN Web 0.19+ moved these props onto `style`. Paper / navigation /
+  // expo libraries still pass them as top-level props or use the old
+  // style keys, so we get a warning on every mount.
+  // The literal RN Web message is `"shadow*" style props are
+  // deprecated` (asterisk included), so we match it explicitly.
   /props\.pointerEvents is deprecated/i,
-  /"shadow\w*" style props are deprecated/i,
+  /shadow.*(deprecated|use ["']?boxShadow)/i,
   /style\.resizeMode is deprecated/i,
   /props\.accessibilityComponentType/i,
   /props\.accessibilityTraits/i,
   /Image: style\.tintColor is deprecated/i,
+  /style\.tintColor is deprecated/i,
 
   // RN Web has no native animated module; useNativeDriver falls back to
   // JS-driven animations. Expected on web, never useful in the console.
@@ -36,6 +40,10 @@ const WEB_DEPRECATION_PATTERNS: ReadonlyArray<RegExp> = [
   // React 19 warns when libraries still touch deprecated lifecycle APIs.
   /componentWillReceiveProps has been renamed/i,
   /componentWillMount has been renamed/i,
+
+  // Our own SQLite stub. Useful info but we already log it once via
+  // console.info now; suppress the legacy warn call if it ever fires.
+  /\[client\.web\] Running with SQLite stub/i,
 ];
 
 let installed = false;
@@ -47,13 +55,13 @@ let installed = false;
 export function installWebWarningFilter(): void {
   if (installed) return;
   if (!__DEV__) return;
-  if (Platform.OS !== 'web') return;
+  if (Platform.OS !== "web") return;
   installed = true;
 
   const originalWarn = console.warn.bind(console);
   console.warn = (...args: unknown[]) => {
     const first = args[0];
-    if (typeof first === 'string') {
+    if (typeof first === "string") {
       for (const pattern of WEB_DEPRECATION_PATTERNS) {
         if (pattern.test(first)) return;
       }
