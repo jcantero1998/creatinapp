@@ -6,7 +6,7 @@
  * lives in `useHomeState` so this component stays declarative.
  */
 import { Stack } from "expo-router";
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 import {
@@ -21,6 +21,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BrandColors, Spacing } from "@/core/theme";
 import { pickMessageForDay } from "@/domain/messages";
+import { ConfettiBurst } from "@/features/home/components/ConfettiBurst";
 import { useHomeState, useTakeDose } from "@/features/home/use-home-state";
 
 export default function HomeScreen() {
@@ -28,6 +29,20 @@ export default function HomeScreen() {
   const theme = useTheme();
   const home = useHomeState();
   const takeDose = useTakeDose();
+
+  // Incremented every time a dose is successfully confirmed so the
+  // confetti layer can replay its one-shot animation. Persists at the
+  // last value while idle; ConfettiBurst returns null until > 0.
+  const [burstKey, setBurstKey] = useState(0);
+  const onTake = useCallback(
+    (withWater: boolean) => {
+      takeDose.mutate(
+        { withWater },
+        { onSuccess: () => setBurstKey((k) => k + 1) },
+      );
+    },
+    [takeDose],
+  );
 
   const motivationalMessage = useMemo(() => {
     // Once today's dose is confirmed we celebrate the win instead of
@@ -153,7 +168,7 @@ export default function HomeScreen() {
               icon={home.takenToday ? "check-circle" : "pill"}
               loading={takeDose.isPending}
               disabled={home.takenToday || takeDose.isPending}
-              onPress={() => takeDose.mutate({ withWater: false })}
+              onPress={() => onTake(false)}
               style={styles.ctaPrimary}
               contentStyle={styles.ctaPrimaryContent}
               labelStyle={styles.ctaPrimaryLabel}
@@ -164,7 +179,7 @@ export default function HomeScreen() {
               mode="outlined"
               icon="water-outline"
               disabled={home.takenToday || takeDose.isPending}
-              onPress={() => takeDose.mutate({ withWater: true })}
+              onPress={() => onTake(true)}
               style={styles.ctaSecondary}
             >
               {t("home.tookItWithWater")}
@@ -172,6 +187,7 @@ export default function HomeScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
+      <ConfettiBurst trigger={burstKey} />
     </View>
   );
 }
