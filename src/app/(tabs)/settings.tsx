@@ -22,6 +22,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { QK } from "@/core/query-client";
 import { Spacing } from "@/core/theme";
 import { deleteAllLogs } from "@/data/repositories/dose-logs";
+import { updateGoalTarget } from "@/data/repositories/profile";
 import { upsertDailyReminder } from "@/data/repositories/reminders";
 import {
     cancelPoliceFollowups,
@@ -37,6 +38,8 @@ export default function SettingsScreen() {
 
   const [timeDraft, setTimeDraft] = useState(settings.reminderTime);
   const [editingTime, setEditingTime] = useState(false);
+  const [goalDraft, setGoalDraft] = useState(String(settings.goalTargetDays));
+  const [editingGoal, setEditingGoal] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
   const applyReminder = useCallback(
@@ -51,6 +54,21 @@ export default function SettingsScreen() {
       }
     },
     [settings],
+  );
+
+  // Parse, clamp and persist the goal in both the Zustand store and the
+  // SQLite profile so the Home and Stats screens reflect it immediately.
+  const applyGoal = useCallback(
+    async (raw: string) => {
+      const parsed = Number.parseInt(raw, 10);
+      if (!Number.isFinite(parsed) || parsed < 1) return false;
+      const days = Math.min(parsed, 3650); // 10 years upper bound, sanity only.
+      settings.setGoalTargetDays(days);
+      await updateGoalTarget(days);
+      await qc.invalidateQueries({ queryKey: QK.profile });
+      return true;
+    },
+    [qc, settings],
   );
 
   const clearMutation = useMutation({
@@ -153,6 +171,10 @@ export default function SettingsScreen() {
             <List.Item
               title={t("settings.goal.target")}
               description={String(settings.goalTargetDays)}
+              onPress={() => {
+                setGoalDraft(String(settings.goalTargetDays));
+                setEditingGoal(true);
+              }}
             />
           </Card>
 
@@ -201,6 +223,34 @@ export default function SettingsScreen() {
               onPress={async () => {
                 await applyReminder(timeDraft);
                 setEditingTime(false);
+              }}
+            >
+              {t("common.save")}
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+
+        <Dialog visible={editingGoal} onDismiss={() => setEditingGoal(false)}>
+          <Dialog.Title>{t("settings.goal.target")}</Dialog.Title>
+          <Dialog.Content>
+            <TextInput
+              mode="outlined"
+              value={goalDraft}
+              onChangeText={(v) => setGoalDraft(v.replace(/[^0-9]/g, ""))}
+              keyboardType="number-pad"
+              autoCapitalize="none"
+              maxLength={4}
+            />
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={() => setEditingGoal(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button
+              mode="contained"
+              onPress={async () => {
+                const ok = await applyGoal(goalDraft);
+                if (ok) setEditingGoal(false);
               }}
             >
               {t("common.save")}
