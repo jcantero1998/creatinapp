@@ -39,7 +39,6 @@ export interface DoseLog {
   /** When the user actually took it (only for status==='taken'). */
   takenAt: IsoTimestamp | null;
   status: DoseStatus;
-  withWater: boolean;
   source: DoseSource;
   /** Last update timestamp — used for last-write-wins sync. */
   updatedAt: IsoTimestamp;
@@ -69,8 +68,6 @@ export interface Profile {
   bestStreak: number;
   /** Current consecutive streak (cached). */
   currentStreak: number;
-  /** Whether the water reminder is enabled. */
-  waterReminderEnabled: boolean;
   /** Whether the "Creatina Police" escalation is enabled. */
   policeEnabled: boolean;
   updatedAt: IsoTimestamp;
@@ -83,8 +80,7 @@ export type AchievementId =
   | "streak100"
   | "streak365"
   | "firstDose"
-  | "earlyBird"
-  | "waterMaster";
+  | "earlyBird";
 
 /** A user-side record of an unlocked achievement. */
 export interface UserAchievement {

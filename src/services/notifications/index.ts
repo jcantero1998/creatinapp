@@ -2,7 +2,7 @@
  * High-level notification service.
  *
  * Coordinates: permissions, channels, categories, scheduling of the daily
- * reminder, water reminder and the "Creatina Police" escalation.
+ * reminder and the "Creatina Police" escalation.
  *
  * Stays away from React: callers (TanStack mutations, settings screen)
  * import the functions directly.
@@ -18,7 +18,6 @@ import { CHANNEL, ensureChannels } from "./channels";
 // Tag used to group reminders so we can cancel them as a unit.
 const SCHEDULED_TAGS = {
   daily: "creatina-daily-reminder",
-  water: "creatina-water-reminder",
   policePrefix: "creatina-police-stage-",
 } as const;
 
@@ -111,34 +110,6 @@ export async function scheduleDailyReminder(
     },
   });
   return id;
-}
-
-/**
- * Schedule the (optional) water reminder, fired a few minutes after the
- * daily reminder so the user takes them together.
- */
-export async function scheduleWaterReminder(
-  timeLocal: string,
-  offsetMinutes = 2,
-): Promise<string | null> {
-  await cancelByTag(SCHEDULED_TAGS.water);
-  const { hour, minute } = parseTime(timeLocal);
-  const total = hour * 60 + minute + offsetMinutes;
-  const wrapped = ((total % (24 * 60)) + 24 * 60) % (24 * 60);
-  return Notifications.scheduleNotificationAsync({
-    identifier: SCHEDULED_TAGS.water,
-    content: {
-      title: i18n.t("notifications.water.title"),
-      body: i18n.t("notifications.water.body"),
-      data: { tag: SCHEDULED_TAGS.water },
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DAILY,
-      hour: Math.floor(wrapped / 60),
-      minute: wrapped % 60,
-      channelId: CHANNEL.water,
-    },
-  });
 }
 
 /**

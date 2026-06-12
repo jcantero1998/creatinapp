@@ -11,7 +11,6 @@ import type { DoseLog, LevelId, LevelInfo } from "./types";
 /** XP awarded per action. */
 export const XP = {
   takeDose: 10,
-  takeDoseWithWater: 12,
   takeDoseEarly: 15,
   /** Streak bonuses, indexed by streak milestone reached. */
   streakBonus: {
@@ -50,7 +49,6 @@ export function levelFromXp(xp: number): LevelInfo {
 export function xpForLog(log: DoseLog): number {
   if (log.status !== "taken") return 0;
   let earned: number = XP.takeDose;
-  if (log.withWater) earned = XP.takeDoseWithWater;
   if (log.takenAt) {
     const hour = new Date(log.takenAt).getHours();
     if (hour < 9) earned = Math.max(earned, XP.takeDoseEarly);

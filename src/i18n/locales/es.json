@@ -89,10 +89,6 @@
       "earlyBird": {
         "title": "Madrugador",
         "description": "Toma la creatina antes de las 9:00, 5 veces."
-      },
-      "waterMaster": {
-        "title": "Hidratado",
-        "description": "Toma la creatina con agua 30 veces."
       }
     }
   },
@@ -132,11 +128,6 @@
       "time": "Hora del recordatorio",
       "enabled": "Activado"
     },
-    "water": {
-      "section": "Agua",
-      "enabled": "Recordar beber agua",
-      "description": "Te avisaremos para que la tomes con un vaso de agua."
-    },
     "police": {
       "section": "Creatina Police",
       "enabled": "Modo Creatina Police",
@@ -164,9 +155,7 @@
       "dailyName": "Recordatorio diario",
       "dailyDescription": "Tu aviso para tomar la creatina cada día.",
       "policeName": "Creatina Police",
-      "policeDescription": "Avisos escalados si no marcas la toma.",
-      "waterName": "Hidratación",
-      "waterDescription": "Avisos para beber agua con la creatina."
+      "policeDescription": "Avisos escalados si no marcas la toma."
     },
     "categories": {
       "doseAction": "Ya me la he tomado"
@@ -174,10 +163,6 @@
     "daily": {
       "title": "Hora de la creatina",
       "body": "Marca que ya te la has tomado para mantener tu racha."
-    },
-    "water": {
-      "title": "Acompáñala con agua",
-      "body": "Un vaso grande para que la creatina haga su magia."
     },
     "police": {
       "stage1": {

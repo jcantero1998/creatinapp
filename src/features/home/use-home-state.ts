@@ -58,8 +58,8 @@ export function useHomeState() {
 /** Mutation: confirm today's dose. */
 export function useTakeDose() {
   const qc = useQueryClient();
-  return useMutation<TakeDoseResult, Error, { withWater?: boolean }>({
-    mutationFn: ({ withWater } = {}) => takeDose({ withWater }),
+  return useMutation<TakeDoseResult, Error, void>({
+    mutationFn: () => takeDose(),
     onSuccess: async (result) => {
       // Eagerly write the new log into the cache so the UI reflects the
       // change even if the underlying storage cannot persist (e.g. the

@@ -51,13 +51,11 @@ export interface TakeDoseResult {
 
 export async function takeDose(
   options: {
-    withWater?: boolean;
     source?: DoseSource;
   } = {},
 ): Promise<TakeDoseResult> {
   // 1. Persist the dose.
   const log = await takeTodaysDose({
-    withWater: options.withWater,
     source: options.source ?? "manual",
   });
 

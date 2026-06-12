@@ -36,7 +36,6 @@ const SCHEMA_DDL = [
     scheduled_at TEXT NOT NULL,
     taken_at TEXT,
     status TEXT NOT NULL DEFAULT 'pending',
-    with_water INTEGER NOT NULL DEFAULT 0,
     source TEXT NOT NULL DEFAULT 'manual',
     updated_at TEXT NOT NULL
   );`,

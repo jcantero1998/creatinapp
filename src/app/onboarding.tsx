@@ -25,7 +25,6 @@ import { upsertDailyReminder } from "@/data/repositories/reminders";
 import {
     requestPermissions,
     scheduleDailyReminder,
-    scheduleWaterReminder,
 } from "@/services/notifications";
 import { useSettingsStore } from "@/state/settings-store";
 
@@ -50,7 +49,6 @@ export default function OnboardingScreen() {
   const [page, setPage] = useState(0);
   const completeOnboarding = useSettingsStore((s) => s.completeOnboarding);
   const reminderTime = useSettingsStore((s) => s.reminderTime);
-  const waterEnabled = useSettingsStore((s) => s.waterReminderEnabled);
 
   // Suppress scroll-driven page updates while a programmatic scrollTo is
   // animating. Without this, onScroll fires for every intermediate offset
@@ -103,12 +101,9 @@ export default function OnboardingScreen() {
         enabled: true,
       }).catch(() => undefined);
       await scheduleDailyReminder(reminderTime).catch(() => undefined);
-      if (waterEnabled) {
-        await scheduleWaterReminder(reminderTime).catch(() => undefined);
-      }
     })();
     router.replace("/(tabs)");
-  }, [completeOnboarding, reminderTime, waterEnabled]);
+  }, [completeOnboarding, reminderTime]);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>

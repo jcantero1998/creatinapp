@@ -35,10 +35,9 @@ export default function HomeScreen() {
   // last value while idle; ConfettiBurst returns null until > 0.
   const [burstKey, setBurstKey] = useState(0);
   const onTake = useCallback(() => {
-    takeDose.mutate(
-      { withWater: false },
-      { onSuccess: () => setBurstKey((k) => k + 1) },
-    );
+    takeDose.mutate(undefined, {
+      onSuccess: () => setBurstKey((k) => k + 1),
+    });
   }, [takeDose]);
 
   const motivationalMessage = useMemo(() => {

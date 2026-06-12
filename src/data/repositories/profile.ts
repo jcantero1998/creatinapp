@@ -16,9 +16,8 @@ function toDomain(row: DbProfile): Profile {
     timezone: row.timezone,
     bestStreak: row.bestStreak,
     currentStreak: row.currentStreak,
-    // Settings booleans live in the Zustand store; default both to true here
-    // so anything reading the domain Profile directly sees a sensible value.
-    waterReminderEnabled: true,
+    // The police toggle lives in the Zustand store; default to true here so
+    // anything reading the domain Profile directly sees a sensible value.
     policeEnabled: true,
     updatedAt: row.updatedAt,
   };
@@ -38,7 +37,6 @@ export async function getProfile(): Promise<Profile> {
       timezone: "UTC",
       bestStreak: 0,
       currentStreak: 0,
-      waterReminderEnabled: true,
       policeEnabled: true,
       updatedAt: nowIso(),
     };

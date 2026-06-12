@@ -26,7 +26,6 @@ export const ACTION = {
 export const CHANNEL = {
   daily: "creatina-daily",
   police: "creatina-police",
-  water: "creatina-water",
 } as const;
 
 export function configureForeground(): void {
@@ -48,13 +47,6 @@ export async function scheduleDailyReminder(
   _mood?: "good" | "ok" | "bad",
 ): Promise<string> {
   return "web-stub-daily";
-}
-
-export async function scheduleWaterReminder(
-  _timeLocal: string,
-  _offsetMinutes = 2,
-): Promise<string | null> {
-  return null;
 }
 
 export async function schedulePoliceFollowups(

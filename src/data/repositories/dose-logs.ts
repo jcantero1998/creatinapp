@@ -4,15 +4,15 @@
  * Wraps Drizzle queries with domain-friendly helpers. Repositories never
  * touch React state directly; UI uses TanStack Query on top of these.
  */
-import { and, desc, eq, gte, lte } from 'drizzle-orm';
+import { and, desc, eq, gte, lte } from "drizzle-orm";
 
-import { addDays, today as todayIso } from '@/domain/dates';
-import type { DoseLog, IsoDate } from '@/domain/types';
+import { addDays, today as todayIso } from "@/domain/dates";
+import type { DoseLog, IsoDate } from "@/domain/types";
 
-import { CREATINE_SUPPLEMENT_ID, nowIso } from '../db/bootstrap';
-import { db } from '../db/client';
-import { newId } from '../db/ids';
-import { doseLogs, type DbDoseLog } from '../db/schema';
+import { CREATINE_SUPPLEMENT_ID, nowIso } from "../db/bootstrap";
+import { db } from "../db/client";
+import { newId } from "../db/ids";
+import { doseLogs, type DbDoseLog } from "../db/schema";
 
 /** Map a DB row into the domain DoseLog shape (just a 1:1 cast for now). */
 function toDomain(row: DbDoseLog): DoseLog {
@@ -23,7 +23,6 @@ function toDomain(row: DbDoseLog): DoseLog {
     scheduledAt: row.scheduledAt,
     takenAt: row.takenAt,
     status: row.status,
-    withWater: row.withWater,
     source: row.source,
     updatedAt: row.updatedAt,
   };
@@ -36,7 +35,10 @@ export async function listAllLogs(): Promise<DoseLog[]> {
 }
 
 /** Return logs within an inclusive date range. */
-export async function listLogsBetween(from: IsoDate, to: IsoDate): Promise<DoseLog[]> {
+export async function listLogsBetween(
+  from: IsoDate,
+  to: IsoDate,
+): Promise<DoseLog[]> {
   const rows = await db
     .select()
     .from(doseLogs)
@@ -54,7 +56,9 @@ export async function ensureTodaysLog(
   const existing = await db
     .select()
     .from(doseLogs)
-    .where(and(eq(doseLogs.supplementId, supplementId), eq(doseLogs.date, today)))
+    .where(
+      and(eq(doseLogs.supplementId, supplementId), eq(doseLogs.date, today)),
+    )
     .limit(1);
 
   if (existing.length > 0) return toDomain(existing[0]!);
@@ -65,9 +69,8 @@ export async function ensureTodaysLog(
     date: today,
     scheduledAt,
     takenAt: null,
-    status: 'pending',
-    withWater: false,
-    source: 'manual',
+    status: "pending",
+    source: "manual",
     updatedAt: nowIso(),
   };
   await db.insert(doseLogs).values(created);
@@ -77,16 +80,15 @@ export async function ensureTodaysLog(
 /** Mark a log as taken. */
 export async function markTaken(
   logId: string,
-  options: { withWater?: boolean; source?: DoseLog['source']; takenAt?: string } = {},
+  options: { source?: DoseLog["source"]; takenAt?: string } = {},
 ): Promise<void> {
   const takenAt = options.takenAt ?? nowIso();
   await db
     .update(doseLogs)
     .set({
-      status: 'taken',
+      status: "taken",
       takenAt,
-      withWater: options.withWater ?? false,
-      source: options.source ?? 'manual',
+      source: options.source ?? "manual",
       updatedAt: nowIso(),
     })
     .where(eq(doseLogs.id, logId));
@@ -96,7 +98,7 @@ export async function markTaken(
 export async function markSkipped(logId: string): Promise<void> {
   await db
     .update(doseLogs)
-    .set({ status: 'skipped', takenAt: null, updatedAt: nowIso() })
+    .set({ status: "skipped", takenAt: null, updatedAt: nowIso() })
     .where(eq(doseLogs.id, logId));
 }
 
@@ -104,14 +106,20 @@ export async function markSkipped(logId: string): Promise<void> {
  * High-level helper used by the Home screen / widget action: ensure today's
  * log exists then mark it taken atomically.
  */
-export async function takeTodaysDose(options: {
-  withWater?: boolean;
-  source?: DoseLog['source'];
-} = {}): Promise<DoseLog> {
+export async function takeTodaysDose(
+  options: {
+    source?: DoseLog["source"];
+  } = {},
+): Promise<DoseLog> {
   const todays = await ensureTodaysLog();
-  if (todays.status === 'taken') return todays;
+  if (todays.status === "taken") return todays;
   await markTaken(todays.id, options);
-  return { ...todays, status: 'taken', takenAt: nowIso(), ...options };
+  return {
+    ...todays,
+    status: "taken",
+    takenAt: nowIso(),
+    source: options.source ?? todays.source,
+  };
 }
 
 /** Delete every log (used by "Clear history" in settings). */

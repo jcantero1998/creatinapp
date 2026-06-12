@@ -86,10 +86,6 @@
       "earlyBird": {
         "title": "Early bird",
         "description": "Take it before 9am, 5 times."
-      },
-      "waterMaster": {
-        "title": "Hydrated",
-        "description": "Take it with water 30 times."
       }
     }
   },
@@ -129,11 +125,6 @@
       "time": "Reminder time",
       "enabled": "Enabled"
     },
-    "water": {
-      "section": "Water",
-      "enabled": "Remind me to drink water",
-      "description": "We'll prompt you to take it with a glass of water."
-    },
     "police": {
       "section": "Creatine Police",
       "enabled": "Creatine Police mode",
@@ -161,9 +152,7 @@
       "dailyName": "Daily reminder",
       "dailyDescription": "Your daily nudge to take creatine.",
       "policeName": "Creatine Police",
-      "policeDescription": "Escalating alerts if you don't confirm.",
-      "waterName": "Hydration",
-      "waterDescription": "Reminders to drink water with creatine."
+      "policeDescription": "Escalating alerts if you don't confirm."
     },
     "categories": {
       "doseAction": "I took it"
@@ -171,10 +160,6 @@
     "daily": {
       "title": "Time for creatine",
       "body": "Mark it as taken to keep your streak going."
-    },
-    "water": {
-      "title": "Take it with water",
-      "body": "A big glass so creatine does its magic."
     },
     "police": {
       "stage1": {

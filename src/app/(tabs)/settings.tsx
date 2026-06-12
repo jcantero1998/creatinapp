@@ -1,33 +1,32 @@
 /**
  * Settings tab — manage reminder time, toggles, goal target and data.
  */
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ScrollView, StyleSheet, View } from "react-native";
 import {
-  Button,
-  Card,
-  Dialog,
-  List,
-  Portal,
-  Switch,
-  Text,
-  TextInput,
-  useTheme,
-} from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
+    Button,
+    Card,
+    Dialog,
+    List,
+    Portal,
+    Switch,
+    Text,
+    TextInput,
+    useTheme,
+} from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { QK } from '@/core/query-client';
-import { Spacing } from '@/core/theme';
-import { deleteAllLogs } from '@/data/repositories/dose-logs';
-import { upsertDailyReminder } from '@/data/repositories/reminders';
+import { QK } from "@/core/query-client";
+import { Spacing } from "@/core/theme";
+import { deleteAllLogs } from "@/data/repositories/dose-logs";
+import { upsertDailyReminder } from "@/data/repositories/reminders";
 import {
-  cancelPoliceFollowups,
-  scheduleDailyReminder,
-  scheduleWaterReminder,
-} from '@/services/notifications';
-import { useSettingsStore } from '@/state/settings-store';
+    cancelPoliceFollowups,
+    scheduleDailyReminder,
+} from "@/services/notifications";
+import { useSettingsStore } from "@/state/settings-store";
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -42,10 +41,12 @@ export default function SettingsScreen() {
   const applyReminder = useCallback(
     async (time: string) => {
       settings.setReminderTime(time);
-      await upsertDailyReminder({ timeLocal: time, enabled: settings.reminderEnabled });
+      await upsertDailyReminder({
+        timeLocal: time,
+        enabled: settings.reminderEnabled,
+      });
       if (settings.reminderEnabled) {
         await scheduleDailyReminder(time);
-        if (settings.waterReminderEnabled) await scheduleWaterReminder(time);
       }
     },
     [settings],
@@ -67,17 +68,20 @@ export default function SettingsScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
-      <SafeAreaView style={styles.safe} edges={['top']}>
-        <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <SafeAreaView style={styles.safe} edges={["top"]}>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+        >
           <Text variant="headlineMedium" style={styles.title}>
-            {t('settings.title')}
+            {t("settings.title")}
           </Text>
 
           {/* Reminder section */}
           <Card mode="contained" style={styles.card}>
-            <Card.Title title={t('settings.reminder.section')} />
+            <Card.Title title={t("settings.reminder.section")} />
             <List.Item
-              title={t('settings.reminder.enabled')}
+              title={t("settings.reminder.enabled")}
               right={() => (
                 <Switch
                   value={settings.reminderEnabled}
@@ -86,7 +90,7 @@ export default function SettingsScreen() {
               )}
             />
             <List.Item
-              title={t('settings.reminder.time')}
+              title={t("settings.reminder.time")}
               description={settings.reminderTime}
               onPress={() => {
                 setTimeDraft(settings.reminderTime);
@@ -95,27 +99,12 @@ export default function SettingsScreen() {
             />
           </Card>
 
-          {/* Water */}
-          <Card mode="contained" style={styles.card}>
-            <Card.Title title={t('settings.water.section')} />
-            <List.Item
-              title={t('settings.water.enabled')}
-              description={t('settings.water.description')}
-              right={() => (
-                <Switch
-                  value={settings.waterReminderEnabled}
-                  onValueChange={(v) => settings.setWaterReminderEnabled(v)}
-                />
-              )}
-            />
-          </Card>
-
           {/* Creatina Police */}
           <Card mode="contained" style={styles.card}>
-            <Card.Title title={t('settings.police.section')} />
+            <Card.Title title={t("settings.police.section")} />
             <List.Item
-              title={t('settings.police.enabled')}
-              description={t('settings.police.description')}
+              title={t("settings.police.enabled")}
+              description={t("settings.police.description")}
               right={() => (
                 <Switch
                   value={settings.policeEnabled}
@@ -127,34 +116,38 @@ export default function SettingsScreen() {
 
           {/* Goal */}
           <Card mode="contained" style={styles.card}>
-            <Card.Title title={t('settings.goal.section')} />
+            <Card.Title title={t("settings.goal.section")} />
             <List.Item
-              title={t('settings.goal.target')}
+              title={t("settings.goal.target")}
               description={String(settings.goalTargetDays)}
             />
           </Card>
 
           {/* Data */}
           <Card mode="contained" style={styles.card}>
-            <Card.Title title={t('settings.data.section')} />
+            <Card.Title title={t("settings.data.section")} />
             <List.Item
-              title={t('settings.data.clear')}
+              title={t("settings.data.clear")}
               onPress={() => setConfirmClear(true)}
             />
           </Card>
 
           <Text
             variant="labelSmall"
-            style={{ color: theme.colors.onSurfaceVariant, textAlign: 'center', marginTop: Spacing.three }}
+            style={{
+              color: theme.colors.onSurfaceVariant,
+              textAlign: "center",
+              marginTop: Spacing.three,
+            }}
           >
-            {t('settings.about.credits')}
+            {t("settings.about.credits")}
           </Text>
         </ScrollView>
       </SafeAreaView>
 
       <Portal>
         <Dialog visible={editingTime} onDismiss={() => setEditingTime(false)}>
-          <Dialog.Title>{t('settings.reminder.time')}</Dialog.Title>
+          <Dialog.Title>{t("settings.reminder.time")}</Dialog.Title>
           <Dialog.Content>
             <TextInput
               mode="outlined"
@@ -167,7 +160,9 @@ export default function SettingsScreen() {
             />
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={() => setEditingTime(false)}>{t('common.cancel')}</Button>
+            <Button onPress={() => setEditingTime(false)}>
+              {t("common.cancel")}
+            </Button>
             <Button
               mode="contained"
               onPress={async () => {
@@ -175,18 +170,20 @@ export default function SettingsScreen() {
                 setEditingTime(false);
               }}
             >
-              {t('common.save')}
+              {t("common.save")}
             </Button>
           </Dialog.Actions>
         </Dialog>
 
         <Dialog visible={confirmClear} onDismiss={() => setConfirmClear(false)}>
-          <Dialog.Title>{t('settings.data.clear')}</Dialog.Title>
+          <Dialog.Title>{t("settings.data.clear")}</Dialog.Title>
           <Dialog.Content>
-            <Text variant="bodyMedium">{t('settings.data.clearConfirm')}</Text>
+            <Text variant="bodyMedium">{t("settings.data.clearConfirm")}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={() => setConfirmClear(false)}>{t('common.cancel')}</Button>
+            <Button onPress={() => setConfirmClear(false)}>
+              {t("common.cancel")}
+            </Button>
             <Button
               mode="contained"
               buttonColor={theme.colors.error}
@@ -195,7 +192,7 @@ export default function SettingsScreen() {
                 setConfirmClear(false);
               }}
             >
-              {t('common.delete')}
+              {t("common.delete")}
             </Button>
           </Dialog.Actions>
         </Dialog>
@@ -207,7 +204,11 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  scroll: { padding: Spacing.four, gap: Spacing.three, paddingBottom: Spacing.six },
-  title: { fontWeight: '700' },
+  scroll: {
+    padding: Spacing.four,
+    gap: Spacing.three,
+    paddingBottom: Spacing.six,
+  },
+  title: { fontWeight: "700" },
   card: { borderRadius: 20 },
 });

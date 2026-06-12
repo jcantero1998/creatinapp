@@ -45,9 +45,6 @@ export const doseLogs = sqliteTable("dose_logs", {
   status: text("status", { enum: ["pending", "taken", "skipped"] })
     .notNull()
     .default("pending"),
-  withWater: integer("with_water", { mode: "boolean" })
-    .notNull()
-    .default(false),
   source: text("source", { enum: ["manual", "widget", "notification", "sync"] })
     .notNull()
     .default("manual"),
