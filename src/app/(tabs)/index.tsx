@@ -8,7 +8,7 @@
 import { Stack } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Image as RNImage, ScrollView, StyleSheet, View } from "react-native";
 import {
     Button,
     Card,
@@ -65,9 +65,18 @@ export default function HomeScreen() {
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
         >
-          <Text variant="headlineMedium" style={styles.greeting}>
-            {t("common.appName")}
-          </Text>
+          <View style={styles.titleRow}>
+            <RNImage
+              source={require("../../../assets/images/icon.png")}
+              style={styles.titleIcon}
+              accessibilityIgnoresInvertColors
+              accessibilityRole="image"
+              accessibilityLabel={t("common.appName")}
+            />
+            <Text variant="headlineMedium" style={styles.greeting}>
+              {t("common.appName")}
+            </Text>
+          </View>
           <Text
             variant="bodyMedium"
             style={{ color: theme.colors.onSurfaceVariant }}
@@ -188,6 +197,16 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.six,
   },
   greeting: { fontWeight: "700" },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.two,
+  },
+  titleIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+  },
   streakCard: {
     alignItems: "center",
     padding: Spacing.four,
