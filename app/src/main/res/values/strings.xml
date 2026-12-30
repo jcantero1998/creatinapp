@@ -1,0 +1,304 @@
+<resources>
+    <string name="app_name">Creatinapp</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_log_dose_short">Log dose</string>
+    <string name="shortcut_log_dose_long">Log today\'s dose</string>
+    <string name="shortcut_metrics_short">Metrics</string>
+    <string name="shortcut_metrics_long">View metrics &amp; streak</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">Today</string>
+    <string name="tab_metrics">Metrics</string>
+    <string name="tab_settings">Reminders</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_change">Change</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_back">Back</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_start">Get started!</string>
+    <string name="unit_day_singular">day</string>
+    <string name="unit_day_plural">days</string>
+    <string name="unit_dose_singular">dose</string>
+    <string name="unit_dose_plural">doses</string>
+    <string name="unit_grams">grams</string>
+
+    <!-- Home Screen -->
+    <string name="home_pause_title">Pause mode active</string>
+    <string name="home_pause_until">No reminders until %1$s · streak protected</string>
+    <string name="home_pause_today">No reminders today · streak protected</string>
+    <string name="home_loading_banner">Loading phase · Day %1$d of %2$d</string>
+    <string name="home_loading_auto_suffix"> (auto-switch)</string>
+    <string name="home_notifications_off_title">Notifications disabled</string>
+    <string name="home_notifications_off_body">Enable them to receive daily reminders.</string>
+    <string name="home_dose_today_singular">dose today</string>
+    <string name="home_dose_today_plural">doses today</string>
+    <string name="home_goal_done">Goal completed today!</string>
+    <string name="home_add_another">Add another</string>
+    <string name="home_undo_last">Undo last</string>
+    <string name="home_log_dose_btn">Log dose (+%1$s g)</string>
+    <string name="home_undo_last_dose">Undo last dose</string>
+    <string name="home_current_streak">Current streak</string>
+    <string name="home_best_streak_sub">Best: %1$d %2$s</string>
+    <string name="home_stock_title">Tub stock</string>
+    <string name="home_stock_low_sub">Low stock · ~%1$d d</string>
+    <string name="home_stock_days_sub">~%1$d days left</string>
+    <string name="home_stock_disabled_sub">Tracking disabled</string>
+    <string name="home_last_7_days">Last 7 days</string>
+    <string name="home_consistency_pct">%1$d%% consistency</string>
+    <string name="home_completed_cd">Completed</string>
+
+    <!-- Metrics Screen -->
+    <string name="metrics_title">Metrics</string>
+    <string name="metrics_subtitle_summary">Daily overview, calendar and stock</string>
+    <string name="metrics_subtitle_analysis">Trends, timing and achievements</string>
+    <string name="metrics_seg_summary">Summary</string>
+    <string name="metrics_seg_analysis">Analysis</string>
+    <string name="metrics_total_consumed">Total</string>
+    <string name="metrics_completed_days">Completed days</string>
+    <string name="metrics_doses_count">%1$d doses</string>
+    <string name="metrics_adherence_title">Adherence</string>
+    <string name="metrics_adherence_7d">Last 7 days</string>
+    <string name="metrics_adherence_30d">Last 30 days</string>
+    <string name="metrics_adherence_all">All-time</string>
+    <string name="metrics_weekly_title">Weekly consistency (8 weeks)</string>
+    <string name="metrics_avg_time_title">Usual intake time</string>
+    <string name="metrics_avg_time_body">Over the last 30 days, you usually take it around %1$s.</string>
+    <string name="metrics_avg_time_suggest">Move reminder from %1$s to %2$s?</string>
+    <string name="metrics_avg_time_apply">Adjust</string>
+    <string name="metrics_avg_time_empty">Log at least 3 doses to see your usual time and smart suggestions.</string>
+    <string name="metrics_achievements_title">Achievements</string>
+    <string name="metrics_prev_month_cd">Previous month</string>
+    <string name="metrics_next_month_cd">Next month</string>
+    <string name="metrics_legend_done">Done</string>
+    <string name="metrics_legend_partial">Partial</string>
+    <string name="metrics_legend_missed">Missed</string>
+    <string name="metrics_legend_rest">Rest</string>
+    <string name="metrics_today_label">Today (%1$s)</string>
+    <string name="metrics_paused_day">Paused day (does not count as missed).</string>
+    <string name="metrics_no_records_day">No doses logged on this day.</string>
+    <string name="metrics_log_dose">Log dose</string>
+    <string name="metrics_stock_title">Stock control</string>
+    <string name="metrics_stock_disabled_msg">Stock tracking is disabled in the Reminders tab.</string>
+    <string name="metrics_stock_days_est">~%1$d days</string>
+    <string name="metrics_stock_low_banner">Low stock: consider restocking your tub soon.</string>
+    <string name="metrics_stock_refill_btn">Refill tub</string>
+    <string name="metrics_stock_adjust_btn">Adjust</string>
+    <string name="metrics_stock_history_header">Tub history (%1$d) · Avg: %2$d d</string>
+    <string name="metrics_stock_history_item">• %1$s g · %2$d days (finished %3$s)</string>
+    <string name="metrics_dialog_refill_title">Refill tub</string>
+    <string name="metrics_dialog_refill_desc">Enter the size of your new creatine tub in grams:</string>
+    <string name="metrics_dialog_refill_confirm">Refill</string>
+    <string name="metrics_dialog_adjust_title">Adjust remaining stock</string>
+    <string name="metrics_dialog_adjust_desc">Enter approximately how many grams are left:</string>
+    <string name="metrics_dialog_grams_label">Grams</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_dose_title">First step</string>
+    <string name="ach_first_dose_desc">Log your first dose</string>
+    <string name="ach_week_perfect_title">Perfect week</string>
+    <string name="ach_week_perfect_desc">7-day streak</string>
+    <string name="ach_month_titan_title">Monthly titan</string>
+    <string name="ach_month_titan_desc">30-day streak</string>
+    <string name="ach_centurion_title">Centurion</string>
+    <string name="ach_centurion_desc">100 completed days</string>
+    <string name="ach_half_kilo_title">Half a kilo</string>
+    <string name="ach_half_kilo_desc">500 g total logged</string>
+    <string name="ach_first_tub_title">Tub finished</string>
+    <string name="ach_first_tub_desc">Finish your first tub</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Reminders</string>
+    <string name="settings_subtitle">Essentials on top, advanced options when you need them</string>
+    <string name="settings_card_daily">Daily reminder</string>
+    <string name="settings_enable_title">Enable reminders</string>
+    <string name="settings_enable_on">Daily alerts active</string>
+    <string name="settings_enable_off">Alerts disabled</string>
+    <string name="settings_paused_inline">Paused · your streak is safe</string>
+    <string name="settings_main_time_label">Main time</string>
+    <string name="settings_active_days">Active days</string>
+    <string name="settings_days_all">All</string>
+    <string name="settings_days_weekdays">M-F</string>
+
+    <string name="settings_card_messages">Messages &amp; test</string>
+    <string name="settings_allow_notifications_btn">Allow notifications in system</string>
+    <string name="settings_mute_phrase">Mute</string>
+    <string name="settings_another_phrase">Another quote</string>
+    <string name="settings_test_btn">Send test notification</string>
+    <string name="settings_exact_alarm_tip">Allow exact alarms for on-the-minute reminders.</string>
+
+    <string name="settings_card_dose">Your dose</string>
+    <string name="settings_loading_duration">Loading duration</string>
+    <string name="settings_days_chip">%1$d days</string>
+    <string name="settings_auto_switch_title">Auto-switch to maintenance</string>
+    <string name="settings_auto_switch_sub">Returns to 1 dose/day when loading finishes</string>
+    <string name="settings_doses_per_day">Doses per day</string>
+    <string name="settings_interval_between">Interval between doses</string>
+    <string name="settings_schedule_preview">Schedule: %1$s (%2$s g/day)</string>
+
+    <string name="settings_exp_smart_title">Follow-ups, quiet hours &amp; pause</string>
+    <string name="settings_summary_nag_on">Every %1$d min</string>
+    <string name="settings_summary_nag_off">No follow-ups</string>
+    <string name="settings_summary_quiet_on">Quiet %1$s</string>
+    <string name="settings_summary_quiet_off">No quiet hours</string>
+    <string name="settings_summary_paused">Paused</string>
+    <string name="settings_nag_title">Smart persistence</string>
+    <string name="settings_nag_sub">Reminds again until you mark it taken</string>
+    <string name="settings_repeat_every">Repeat every</string>
+    <string name="settings_max_followups">Max extra reminders</string>
+    <string name="settings_quiet_title">Quiet hours</string>
+    <string name="settings_quiet_sub">No follow-ups after this time</string>
+    <string name="settings_quiet_from">Silence after</string>
+    <string name="settings_snooze_label">Snooze from notification</string>
+    <string name="settings_pause_title">Pause / vacation mode</string>
+    <string name="settings_pause_until_label">Paused until %1$s</string>
+    <string name="settings_pause_today_label">Paused today</string>
+
+    <string name="settings_exp_style_title">Alert style &amp; custom phrases</string>
+    <string name="settings_summary_custom_one">1 custom phrase</string>
+    <string name="settings_summary_custom_many">%1$d custom phrases</string>
+    <string name="settings_custom_phrases_title">Your custom phrases (%1$d)</string>
+    <string name="settings_add_phrase_hint">Add your own phrase</string>
+    <string name="settings_give_idea">Give me an idea</string>
+    <string name="settings_restore_muted">Restore muted phrases (%1$d)</string>
+    <string name="settings_add_phrase_cd">Add phrase</string>
+    <string name="settings_delete_phrase_cd">Delete phrase</string>
+
+    <string name="settings_exp_stock_lang_title">Language, theme, stock &amp; backup</string>
+    <string name="settings_summary_stock_on">%1$s · Tub %2$s g</string>
+    <string name="settings_summary_stock_off">%1$s · Stock off</string>
+    <string name="settings_language_label">App language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_english">English</string>
+    <string name="settings_stock_toggle_title">Track tub stock</string>
+    <string name="settings_stock_toggle_sub">Automatically deducts grams on each dose</string>
+    <string name="settings_container_size">Default tub size</string>
+    <string name="settings_low_stock_at">Warn when remaining</string>
+    <string name="settings_backup_title">Backup &amp; restore</string>
+    <string name="settings_import_json">Import JSON backup</string>
+    <string name="settings_restart_onboarding">Repeat setup wizard</string>
+
+    <string name="dialog_reminder_time_title">Reminder time</string>
+    <string name="dialog_quiet_time_title">Quiet hours start</string>
+    <string name="cd_expand">Expand</string>
+    <string name="cd_collapse">Collapse</string>
+
+    <!-- Enum Labels -->
+    <string name="phase_maintenance">Maintenance</string>
+    <string name="phase_loading">Loading phase</string>
+    <string name="style_high_label">Priority</string>
+    <string name="style_high_desc">Heads-up alert with sound and vibration</string>
+    <string name="style_normal_label">Normal</string>
+    <string name="style_normal_desc">Standard sound and vibration</string>
+    <string name="style_silent_label">Silent</string>
+    <string name="style_silent_desc">Visual notification only, no sound</string>
+    <string name="tone_random_label">Random funny</string>
+    <string name="tone_random_desc">Rotates through original funny phrases</string>
+    <string name="tone_gymbro_label">Gymbro mode</string>
+    <string name="tone_gymbro_desc">Gym energy and fitness humor</string>
+    <string name="tone_sarcastic_label">Sarcastic</string>
+    <string name="tone_sarcastic_desc">Playful nudges so you skip excuses</string>
+    <string name="tone_motivational_label">Motivational</string>
+    <string name="tone_motivational_desc">Direct, positive, streak-focused</string>
+    <string name="tone_custom_label">Custom</string>
+    <string name="tone_custom_desc">Use your own saved phrases</string>
+
+    <!-- Onboarding -->
+    <string name="onb_step1_title">Welcome to Creatinapp!</string>
+    <string name="onb_step1_subtitle">Set up your dose and tub in just a few seconds.</string>
+    <string name="onb_phase_question">Which phase are you in?</string>
+    <string name="onb_loading_hint">Loading duration (auto-switches to maintenance):</string>
+    <string name="onb_grams_label">Grams per dose</string>
+    <string name="onb_tub_size_label">Tub size</string>
+    <string name="onb_step2_title">When should we remind you?</string>
+    <string name="onb_step2_subtitle">Pick your usual time and when you prefer silence.</string>
+    <string name="onb_pick_other_time">Pick another time</string>
+    <string name="onb_nag_sub">Repeats every 30 min until you mark it taken</string>
+    <string name="onb_quiet_from">Do not disturb after</string>
+    <string name="onb_step3_title">Add your flavor of humor</string>
+    <string name="onb_step3_subtitle">Choose how Creatinapp talks to you.</string>
+    <string name="onb_notif_granted">Notification permission enabled</string>
+    <string name="onb_notif_enable">Enable notifications</string>
+
+    <!-- Notifications -->
+    <string name="channel_high_name">Priority reminders</string>
+    <string name="channel_high_desc">Heads-up alerts with sound and vibration</string>
+    <string name="channel_normal_name">Normal reminders</string>
+    <string name="channel_normal_desc">Standard daily creatine reminders</string>
+    <string name="channel_silent_name">Silent reminders</string>
+    <string name="channel_silent_desc">Discreet visual alerts without sound</string>
+    <string name="channel_stock_name">Stock alerts</string>
+    <string name="channel_stock_desc">Alerts when your creatine tub is running low</string>
+    <string name="notif_title_test">Test reminder · Creatinapp</string>
+    <string name="notif_title_nag">Reminder #%1$d · Taken your creatine yet?</string>
+    <string name="notif_title_multi">Time for creatine (dose %1$d/%2$d)</string>
+    <string name="notif_title_main">Time for your creatine</string>
+    <string name="notif_action_taken">Taken</string>
+    <string name="notif_action_snooze">Snooze %1$d min</string>
+    <string name="notif_title_low_stock">Low creatine stock</string>
+
+    <!-- Widget & QS Tile -->
+    <string name="widget_done_status">Goal met! (%1$s g)</string>
+    <string name="widget_paused_status">Paused · %1$d/%2$d</string>
+    <string name="widget_pending_status">Today: %1$d/%2$d · %3$s/%4$s g</string>
+    <string name="widget_btn_done">Done ✓</string>
+    <string name="tile_label">Creatine</string>
+    <string name="tile_sub_done">Done · %1$d d</string>
+    <string name="tile_sub_paused">Paused</string>
+    <string name="tile_sub_pending">Pending · +%1$s g</string>
+
+    <!-- Snackbars -->
+    <string name="snack_auto_maintenance">Loading phase complete: switched automatically to maintenance.</string>
+    <string name="snack_dose_logged_done">Dose logged! Daily goal completed.</string>
+    <string name="snack_dose_logged_partial">Dose logged (%1$d/%2$d).</string>
+    <string name="snack_dose_added_date">Dose added to %1$d/%2$d.</string>
+    <string name="snack_dose_undone">Last dose undone.</string>
+    <string name="snack_paused_days">Reminders paused for %1$d days (streak is safe).</string>
+    <string name="snack_resumed">Reminders resumed.</string>
+    <string name="snack_time_adjusted">Reminder updated to %1$s.</string>
+    <string name="snack_phrase_added">Phrase added to your list.</string>
+    <string name="snack_phrase_muted">Phrase muted.</string>
+    <string name="snack_phrases_restored">Muted phrases restored.</string>
+    <string name="snack_tub_refilled">Tub refilled to %1$s g.</string>
+    <string name="snack_stock_updated">Stock updated to %1$s g.</string>
+    <string name="snack_backup_invalid">This file is not a valid Creatinapp backup.</string>
+    <string name="snack_backup_restored">Backup restored (%1$d doses).</string>
+    <string name="snack_test_sent">Test notification sent.</string>
+    <string name="snack_test_permission">Enable notification permission to test alerts.</string>
+    <string name="snack_export_json_ok">JSON backup exported.</string>
+    <string name="snack_export_json_err">Could not save JSON backup.</string>
+    <string name="snack_export_csv_ok">CSV history exported.</string>
+    <string name="snack_export_csv_err">Could not save CSV file.</string>
+    <string name="snack_import_read_err">Could not read the selected file.</string>
+
+    <!-- Custom values & theme -->
+    <string name="custom_other_chip">Other</string>
+    <string name="custom_range_hint">Value between %1$s and %2$s</string>
+    <string name="custom_add_time">Add time</string>
+    <string name="custom_reminder_times_label">Reminder times</string>
+    <string name="custom_remove_time_cd">Remove time</string>
+    <string name="custom_override_hint">Using your custom times above (%1$d/day).</string>
+    <string name="custom_dialog_grams_title">Custom grams per dose</string>
+    <string name="custom_dialog_tub_title">Custom tub size (g)</string>
+    <string name="custom_dialog_threshold_title">Low-stock alert (g)</string>
+    <string name="custom_dialog_nag_interval_title">Repeat interval (min)</string>
+    <string name="custom_dialog_nag_max_title">Max extra reminders</string>
+    <string name="custom_dialog_snooze_title">Snooze duration (min)</string>
+    <string name="custom_dialog_pause_title">Pause duration (days)</string>
+    <string name="custom_dialog_loading_days_title">Loading duration (days)</string>
+    <string name="custom_dialog_doses_title">Doses per day</string>
+    <string name="custom_dialog_interval_title">Hours between doses</string>
+    <string name="settings_theme_label">App theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="onb_pick_quiet_time">Other</string>
+</resources>

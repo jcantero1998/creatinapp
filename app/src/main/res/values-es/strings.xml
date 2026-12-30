@@ -1,0 +1,304 @@
+<resources>
+    <string name="app_name">Creatinapp</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_log_dose_short">Registrar toma</string>
+    <string name="shortcut_log_dose_long">Registrar toma de hoy</string>
+    <string name="shortcut_metrics_short">Ver métricas</string>
+    <string name="shortcut_metrics_long">Ver métricas y racha</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">Hoy</string>
+    <string name="tab_metrics">Métricas</string>
+    <string name="tab_settings">Recordatorios</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_change">Cambiar</string>
+    <string name="action_enable">Activar</string>
+    <string name="action_allow">Permitir</string>
+    <string name="action_resume">Reanudar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_skip">Saltar</string>
+    <string name="action_start">¡Empezar!</string>
+    <string name="unit_day_singular">día</string>
+    <string name="unit_day_plural">días</string>
+    <string name="unit_dose_singular">toma</string>
+    <string name="unit_dose_plural">tomas</string>
+    <string name="unit_grams">gramos</string>
+
+    <!-- Home Screen -->
+    <string name="home_pause_title">Modo pausa activo</string>
+    <string name="home_pause_until">Sin avisos hasta el %1$s · racha protegida</string>
+    <string name="home_pause_today">Hoy no recibirás avisos · racha protegida</string>
+    <string name="home_loading_banner">Fase de carga · Día %1$d de %2$d</string>
+    <string name="home_loading_auto_suffix"> (cambio automático)</string>
+    <string name="home_notifications_off_title">Notificaciones desactivadas</string>
+    <string name="home_notifications_off_body">Actívalas para recibir recordatorios diarios.</string>
+    <string name="home_dose_today_singular">toma hoy</string>
+    <string name="home_dose_today_plural">tomas hoy</string>
+    <string name="home_goal_done">¡Dosis completada hoy!</string>
+    <string name="home_add_another">Añadir otra</string>
+    <string name="home_undo_last">Deshacer última</string>
+    <string name="home_log_dose_btn">Registrar toma (+%1$s g)</string>
+    <string name="home_undo_last_dose">Deshacer última toma</string>
+    <string name="home_current_streak">Racha actual</string>
+    <string name="home_best_streak_sub">Mejor: %1$d %2$s</string>
+    <string name="home_stock_title">Stock del bote</string>
+    <string name="home_stock_low_sub">Stock bajo · ~%1$d d</string>
+    <string name="home_stock_days_sub">~%1$d días restantes</string>
+    <string name="home_stock_disabled_sub">Control desactivado</string>
+    <string name="home_last_7_days">Últimos 7 días</string>
+    <string name="home_consistency_pct">%1$d%% constancia</string>
+    <string name="home_completed_cd">Cumplido</string>
+
+    <!-- Metrics Screen -->
+    <string name="metrics_title">Métricas</string>
+    <string name="metrics_subtitle_summary">Resumen diario, calendario y stock</string>
+    <string name="metrics_subtitle_analysis">Tendencias, horarios y logros</string>
+    <string name="metrics_seg_summary">Resumen</string>
+    <string name="metrics_seg_analysis">Análisis</string>
+    <string name="metrics_total_consumed">Acumulado</string>
+    <string name="metrics_completed_days">Días cumplidos</string>
+    <string name="metrics_doses_count">%1$d tomas</string>
+    <string name="metrics_adherence_title">Adherencia</string>
+    <string name="metrics_adherence_7d">Últimos 7 días</string>
+    <string name="metrics_adherence_30d">Últimos 30 días</string>
+    <string name="metrics_adherence_all">Total histórico</string>
+    <string name="metrics_weekly_title">Constancia semanal (8 semanas)</string>
+    <string name="metrics_avg_time_title">Hora habitual de toma</string>
+    <string name="metrics_avg_time_body">En los últimos 30 días sueles tomarla alrededor de las %1$s.</string>
+    <string name="metrics_avg_time_suggest">¿Cambiar tu aviso de las %1$s a las %2$s?</string>
+    <string name="metrics_avg_time_apply">Ajustar</string>
+    <string name="metrics_avg_time_empty">Registra al menos 3 tomas para ver tu hora habitual y sugerencias inteligentes.</string>
+    <string name="metrics_achievements_title">Logros</string>
+    <string name="metrics_prev_month_cd">Mes anterior</string>
+    <string name="metrics_next_month_cd">Mes siguiente</string>
+    <string name="metrics_legend_done">Hecho</string>
+    <string name="metrics_legend_partial">Parcial</string>
+    <string name="metrics_legend_missed">Fallado</string>
+    <string name="metrics_legend_rest">Descanso</string>
+    <string name="metrics_today_label">Hoy (%1$s)</string>
+    <string name="metrics_paused_day">Día en modo pausa (no cuenta como fallado).</string>
+    <string name="metrics_no_records_day">Sin tomas registradas este día.</string>
+    <string name="metrics_log_dose">Registrar toma</string>
+    <string name="metrics_stock_title">Control de stock</string>
+    <string name="metrics_stock_disabled_msg">El seguimiento de stock está desactivado en la pestaña Recordatorios.</string>
+    <string name="metrics_stock_days_est">~%1$d días</string>
+    <string name="metrics_stock_low_banner">Stock bajo: te conviene reponer el bote pronto.</string>
+    <string name="metrics_stock_refill_btn">Reponer bote</string>
+    <string name="metrics_stock_adjust_btn">Ajustar</string>
+    <string name="metrics_stock_history_header">Historial de botes (%1$d) · Media: %2$d d</string>
+    <string name="metrics_stock_history_item">• %1$s g · %2$d días (acabado en %3$s)</string>
+    <string name="metrics_dialog_refill_title">Reponer bote</string>
+    <string name="metrics_dialog_refill_desc">Indica los gramos del nuevo bote de creatina:</string>
+    <string name="metrics_dialog_refill_confirm">Reponer</string>
+    <string name="metrics_dialog_adjust_title">Ajustar stock restante</string>
+    <string name="metrics_dialog_adjust_desc">Introduce cuántos gramos te quedan aproximadamente:</string>
+    <string name="metrics_dialog_grams_label">Gramos</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_dose_title">Primer paso</string>
+    <string name="ach_first_dose_desc">Registra tu primera toma</string>
+    <string name="ach_week_perfect_title">Semana perfecta</string>
+    <string name="ach_week_perfect_desc">7 días de racha seguida</string>
+    <string name="ach_month_titan_title">Titán mensual</string>
+    <string name="ach_month_titan_desc">30 días de racha seguida</string>
+    <string name="ach_centurion_title">Centurión</string>
+    <string name="ach_centurion_desc">100 días cumplidos</string>
+    <string name="ach_half_kilo_title">Medio kilo</string>
+    <string name="ach_half_kilo_desc">500 g acumulados</string>
+    <string name="ach_first_tub_title">Bote liquidado</string>
+    <string name="ach_first_tub_desc">Termina tu primer bote</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Recordatorios</string>
+    <string name="settings_subtitle">Lo esencial arriba, ajustes avanzados cuando los necesites</string>
+    <string name="settings_card_daily">Recordatorio diario</string>
+    <string name="settings_enable_title">Activar recordatorios</string>
+    <string name="settings_enable_on">Avisos diarios activos</string>
+    <string name="settings_enable_off">Avisos desactivados</string>
+    <string name="settings_paused_inline">En pausa · tu racha está protegida</string>
+    <string name="settings_main_time_label">Hora principal</string>
+    <string name="settings_active_days">Días activos</string>
+    <string name="settings_days_all">Todos</string>
+    <string name="settings_days_weekdays">L-V</string>
+
+    <string name="settings_card_messages">Mensajes y prueba</string>
+    <string name="settings_allow_notifications_btn">Permitir notificaciones en el sistema</string>
+    <string name="settings_mute_phrase">Silenciar</string>
+    <string name="settings_another_phrase">Otra frase</string>
+    <string name="settings_test_btn">Probar notificación ahora</string>
+    <string name="settings_exact_alarm_tip">Permite alarmas exactas para avisos puntuales al minuto.</string>
+
+    <string name="settings_card_dose">Tu dosis</string>
+    <string name="settings_loading_duration">Duración de la carga</string>
+    <string name="settings_days_chip">%1$d días</string>
+    <string name="settings_auto_switch_title">Paso automático a mantenimiento</string>
+    <string name="settings_auto_switch_sub">Vuelve a 1 toma/día al completar la carga</string>
+    <string name="settings_doses_per_day">Tomas al día</string>
+    <string name="settings_interval_between">Intervalo entre tomas</string>
+    <string name="settings_schedule_preview">Horarios: %1$s (%2$s g/día)</string>
+
+    <string name="settings_exp_smart_title">Insistencia, silencio y pausa</string>
+    <string name="settings_summary_nag_on">Cada %1$d min</string>
+    <string name="settings_summary_nag_off">Sin repetición</string>
+    <string name="settings_summary_quiet_on">Silencio %1$s</string>
+    <string name="settings_summary_quiet_off">Sin silencio</string>
+    <string name="settings_summary_paused">Pausado</string>
+    <string name="settings_nag_title">Insistencia inteligente</string>
+    <string name="settings_nag_sub">Vuelve a avisar hasta que marques la toma</string>
+    <string name="settings_repeat_every">Repetir cada</string>
+    <string name="settings_max_followups">Máximo de avisos extra</string>
+    <string name="settings_quiet_title">Horario de silencio</string>
+    <string name="settings_quiet_sub">Sin avisos extra desde la hora indicada</string>
+    <string name="settings_quiet_from">Silenciar a partir de las</string>
+    <string name="settings_snooze_label">Posponer desde notificación</string>
+    <string name="settings_pause_title">Modo pausa / vacaciones</string>
+    <string name="settings_pause_until_label">En pausa hasta el %1$s</string>
+    <string name="settings_pause_today_label">En pausa hoy</string>
+
+    <string name="settings_exp_style_title">Estilo de aviso y frases propias</string>
+    <string name="settings_summary_custom_one">1 frase propia</string>
+    <string name="settings_summary_custom_many">%1$d frases propias</string>
+    <string name="settings_custom_phrases_title">Tus frases personalizadas (%1$d)</string>
+    <string name="settings_add_phrase_hint">Añadir frase propia</string>
+    <string name="settings_give_idea">Dame una idea</string>
+    <string name="settings_restore_muted">Restaurar frases silenciadas (%1$d)</string>
+    <string name="settings_add_phrase_cd">Añadir frase</string>
+    <string name="settings_delete_phrase_cd">Eliminar frase</string>
+
+    <string name="settings_exp_stock_lang_title">Idioma, tema, stock y copia</string>
+    <string name="settings_summary_stock_on">%1$s · Bote %2$s g</string>
+    <string name="settings_summary_stock_off">%1$s · Stock desactivado</string>
+    <string name="settings_language_label">Idioma de la app</string>
+    <string name="lang_system">Sistema</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_english">English</string>
+    <string name="settings_stock_toggle_title">Controlar stock del bote</string>
+    <string name="settings_stock_toggle_sub">Descuenta gramos automáticamente en cada toma</string>
+    <string name="settings_container_size">Tamaño habitual del bote</string>
+    <string name="settings_low_stock_at">Avisar cuando queden</string>
+    <string name="settings_backup_title">Copia de seguridad</string>
+    <string name="settings_import_json">Importar copia JSON</string>
+    <string name="settings_restart_onboarding">Repetir asistente inicial</string>
+
+    <string name="dialog_reminder_time_title">Hora del recordatorio</string>
+    <string name="dialog_quiet_time_title">Inicio del horario de silencio</string>
+    <string name="cd_expand">Desplegar</string>
+    <string name="cd_collapse">Contraer</string>
+
+    <!-- Enum Labels -->
+    <string name="phase_maintenance">Mantenimiento</string>
+    <string name="phase_loading">Fase de carga</string>
+    <string name="style_high_label">Prioritario</string>
+    <string name="style_high_desc">Aviso emergente con sonido y vibración</string>
+    <string name="style_normal_label">Normal</string>
+    <string name="style_normal_desc">Sonido y vibración estándar</string>
+    <string name="style_silent_label">Silencioso</string>
+    <string name="style_silent_desc">Solo aviso visual sin sonido</string>
+    <string name="tone_random_label">Aleatorio gracioso</string>
+    <string name="tone_random_desc">Rota entre frases originales y divertidas</string>
+    <string name="tone_gymbro_label">Modo Gymbro</string>
+    <string name="tone_gymbro_desc">Energía de gimnasio y humor fitness</string>
+    <string name="tone_sarcastic_label">Sarcástico</string>
+    <string name="tone_sarcastic_desc">Toques graciosos para que no pongas excusas</string>
+    <string name="tone_motivational_label">Motivador</string>
+    <string name="tone_motivational_desc">Directo, positivo y enfocado en tu racha</string>
+    <string name="tone_custom_label">Personalizado</string>
+    <string name="tone_custom_desc">Usa tus propias frases guardadas</string>
+
+    <!-- Onboarding -->
+    <string name="onb_step1_title">¡Bienvenido a Creatinapp!</string>
+    <string name="onb_step1_subtitle">Configura tu dosis y tu bote en unos segundos.</string>
+    <string name="onb_phase_question">¿En qué fase estás?</string>
+    <string name="onb_loading_hint">Duración de la fase de carga (luego pasa sola a mantenimiento):</string>
+    <string name="onb_grams_label">Gramos por toma</string>
+    <string name="onb_tub_size_label">Tamaño de tu bote</string>
+    <string name="onb_step2_title">¿Cuándo te avisamos?</string>
+    <string name="onb_step2_subtitle">Elige tu hora habitual y cuándo prefieres silencio.</string>
+    <string name="onb_pick_other_time">Elegir otra hora</string>
+    <string name="onb_nag_sub">Repite cada 30 min hasta que marques la toma</string>
+    <string name="onb_quiet_from">No molestar a partir de las</string>
+    <string name="onb_step3_title">Dale tu toque de humor</string>
+    <string name="onb_step3_subtitle">Escoge cómo quieres que te hable Creatinapp.</string>
+    <string name="onb_notif_granted">Permiso de notificaciones activado</string>
+    <string name="onb_notif_enable">Activar notificaciones</string>
+
+    <!-- Notifications -->
+    <string name="channel_high_name">Recordatorios prioritarios</string>
+    <string name="channel_high_desc">Avisos emergentes con sonido y vibración para tu toma de creatina</string>
+    <string name="channel_normal_name">Recordatorios normales</string>
+    <string name="channel_normal_desc">Avisos estándar para tu toma diaria de creatina</string>
+    <string name="channel_silent_name">Recordatorios silenciosos</string>
+    <string name="channel_silent_desc">Avisos visuales discretos sin sonido ni vibración</string>
+    <string name="channel_stock_name">Alertas de stock</string>
+    <string name="channel_stock_desc">Avisos cuando queda poca creatina en el bote</string>
+    <string name="notif_title_test">Prueba de recordatorio · Creatinapp</string>
+    <string name="notif_title_nag">Recordatorio #%1$d · ¿Ya tomaste tu creatina?</string>
+    <string name="notif_title_multi">Toca creatina (toma %1$d/%2$d)</string>
+    <string name="notif_title_main">Hora de tu creatina</string>
+    <string name="notif_action_taken">Tomada</string>
+    <string name="notif_action_snooze">Posponer %1$d min</string>
+    <string name="notif_title_low_stock">Stock bajo de creatina</string>
+
+    <!-- Widget & QS Tile -->
+    <string name="widget_done_status">¡Objetivo cumplido! (%1$s g)</string>
+    <string name="widget_paused_status">En pausa · %1$d/%2$d</string>
+    <string name="widget_pending_status">Hoy: %1$d/%2$d · %3$s/%4$s g</string>
+    <string name="widget_btn_done">Hecha ✓</string>
+    <string name="tile_label">Creatina</string>
+    <string name="tile_sub_done">Completada · %1$d d</string>
+    <string name="tile_sub_paused">En pausa</string>
+    <string name="tile_sub_pending">Pendiente · +%1$s g</string>
+
+    <!-- Snackbars -->
+    <string name="snack_auto_maintenance">Fase de carga completada: pasaste automáticamente a mantenimiento.</string>
+    <string name="snack_dose_logged_done">¡Toma registrada! Objetivo diario completado.</string>
+    <string name="snack_dose_logged_partial">Toma registrada (%1$d/%2$d).</string>
+    <string name="snack_dose_added_date">Toma añadida al %1$d/%2$d.</string>
+    <string name="snack_dose_undone">Última toma deshecha.</string>
+    <string name="snack_paused_days">Recordatorios pausados %1$d días (tu racha está a salvo).</string>
+    <string name="snack_resumed">Recordatorios reanudados.</string>
+    <string name="snack_time_adjusted">Recordatorio ajustado a las %1$s.</string>
+    <string name="snack_phrase_added">Frase añadida a tu lista.</string>
+    <string name="snack_phrase_muted">Frase silenciada.</string>
+    <string name="snack_phrases_restored">Todas las frases silenciadas restauradas.</string>
+    <string name="snack_tub_refilled">Bote repuesto a %1$s g.</string>
+    <string name="snack_stock_updated">Stock actualizado a %1$s g.</string>
+    <string name="snack_backup_invalid">El archivo no es una copia válida de Creatinapp.</string>
+    <string name="snack_backup_restored">Copia restaurada (%1$d tomas).</string>
+    <string name="snack_test_sent">Notificación de prueba enviada.</string>
+    <string name="snack_test_permission">Activa el permiso de notificaciones para probar los avisos.</string>
+    <string name="snack_export_json_ok">Copia JSON exportada.</string>
+    <string name="snack_export_json_err">No se pudo guardar la copia JSON.</string>
+    <string name="snack_export_csv_ok">Historial CSV exportado.</string>
+    <string name="snack_export_csv_err">No se pudo guardar el CSV.</string>
+    <string name="snack_import_read_err">No se pudo leer el archivo seleccionado.</string>
+
+    <!-- Custom values & theme -->
+    <string name="custom_other_chip">Otro</string>
+    <string name="custom_range_hint">Valor entre %1$s y %2$s</string>
+    <string name="custom_add_time">Añadir hora</string>
+    <string name="custom_reminder_times_label">Horarios de aviso</string>
+    <string name="custom_remove_time_cd">Eliminar hora</string>
+    <string name="custom_override_hint">Usando tus horas personalizadas de arriba (%1$d/día).</string>
+    <string name="custom_dialog_grams_title">Gramos por toma personalizados</string>
+    <string name="custom_dialog_tub_title">Tamaño del bote (g)</string>
+    <string name="custom_dialog_threshold_title">Aviso de stock bajo (g)</string>
+    <string name="custom_dialog_nag_interval_title">Intervalo de repetición (min)</string>
+    <string name="custom_dialog_nag_max_title">Máximo de avisos extra</string>
+    <string name="custom_dialog_snooze_title">Tiempo de posponer (min)</string>
+    <string name="custom_dialog_pause_title">Días de pausa</string>
+    <string name="custom_dialog_loading_days_title">Duración de carga (días)</string>
+    <string name="custom_dialog_doses_title">Tomas al día</string>
+    <string name="custom_dialog_interval_title">Horas entre tomas</string>
+    <string name="settings_theme_label">Tema de la app</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="onb_pick_quiet_time">Otra hora</string>
+</resources>

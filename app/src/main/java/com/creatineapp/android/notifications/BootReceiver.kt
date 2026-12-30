@@ -1,0 +1,42 @@
+package com.creatineapp.android.notifications
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import com.creatineapp.android.CreatineApplication
+import com.creatineapp.android.widget.CreatineWidgetProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.LocalDateTime
+
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val app = context.applicationContext as CreatineApplication
+                val repository = app.repository
+                val today = LocalDate.now()
+                repository.applyAutoLoadingTransitionIfNeeded(today)
+                val settings = repository.getSettings()
+                val takenToday = repository.getRecords().count { it.date == today }
+
+                if (settings.enabled) {
+                    ReminderScheduler.scheduleNextMainReminder(
+                        context = context,
+                        settings = settings,
+                        todayTakenDoses = takenToday,
+                        now = LocalDateTime.now()
+                    )
+                } else {
+                    ReminderScheduler.cancelAll(context)
+                }
+                CreatineWidgetProvider.requestUpdate(context)
+            } finally {
+                pendingResult.finish()
+            }
+        }
+    }
+}

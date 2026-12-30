@@ -1,0 +1,24 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_creatine"
+        android:shortcutId="shortcut_log_dose"
+        android:shortcutLongLabel="@string/shortcut_log_dose_long"
+        android:shortcutShortLabel="@string/shortcut_log_dose_short">
+        <intent
+            android:action="com.creatineapp.android.SHORTCUT_LOG_DOSE"
+            android:targetClass="com.creatineapp.android.MainActivity"
+            android:targetPackage="com.creatineapp.android" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_creatine"
+        android:shortcutId="shortcut_metrics"
+        android:shortcutLongLabel="@string/shortcut_metrics_long"
+        android:shortcutShortLabel="@string/shortcut_metrics_short">
+        <intent
+            android:action="com.creatineapp.android.SHORTCUT_METRICS"
+            android:targetClass="com.creatineapp.android.MainActivity"
+            android:targetPackage="com.creatineapp.android" />
+    </shortcut>
+</shortcuts>
