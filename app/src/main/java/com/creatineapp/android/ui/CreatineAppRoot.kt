@@ -342,10 +342,10 @@ fun CreatineAppRoot(
                             onMuteBuiltinPhrase = viewModel::muteBuiltinPhrase,
                             onRestoreMutedPhrases = viewModel::restoreMutedPhrases,
                             onExportJson = {
-                                exportJsonLauncher.launch("creatinapp_backup_${LocalDate.now()}.json")
+                                exportJsonLauncher.launch("creatineapp_backup_${LocalDate.now()}.json")
                             },
                             onExportCsv = {
-                                exportCsvLauncher.launch("creatinapp_history_${LocalDate.now()}.csv")
+                                exportCsvLauncher.launch("creatineapp_history_${LocalDate.now()}.csv")
                             },
                             onImportJson = {
                                 importJsonLauncher.launch(arrayOf("application/json", "text/plain"))

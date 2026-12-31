@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Creatinapp</string>
+    <string name="app_name">CreatineApp</string>
 
     <!-- App Shortcuts -->
     <string name="shortcut_log_dose_short">Registrar toma</string>
@@ -212,7 +212,7 @@
     <string name="tone_custom_desc">Usa tus propias frases guardadas</string>
 
     <!-- Onboarding -->
-    <string name="onb_step1_title">¡Bienvenido a Creatinapp!</string>
+    <string name="onb_step1_title">¡Bienvenido a CreatineApp!</string>
     <string name="onb_step1_subtitle">Configura tu dosis y tu bote en unos segundos.</string>
     <string name="onb_phase_question">¿En qué fase estás?</string>
     <string name="onb_loading_hint">Duración de la fase de carga (luego pasa sola a mantenimiento):</string>
@@ -224,7 +224,7 @@
     <string name="onb_nag_sub">Repite cada 30 min hasta que marques la toma</string>
     <string name="onb_quiet_from">No molestar a partir de las</string>
     <string name="onb_step3_title">Dale tu toque de humor</string>
-    <string name="onb_step3_subtitle">Escoge cómo quieres que te hable Creatinapp.</string>
+    <string name="onb_step3_subtitle">Escoge cómo quieres que te hable CreatineApp.</string>
     <string name="onb_notif_granted">Permiso de notificaciones activado</string>
     <string name="onb_notif_enable">Activar notificaciones</string>
 
@@ -237,7 +237,7 @@
     <string name="channel_silent_desc">Avisos visuales discretos sin sonido ni vibración</string>
     <string name="channel_stock_name">Alertas de stock</string>
     <string name="channel_stock_desc">Avisos cuando queda poca creatina en el bote</string>
-    <string name="notif_title_test">Prueba de recordatorio · Creatinapp</string>
+    <string name="notif_title_test">Prueba de recordatorio · CreatineApp</string>
     <string name="notif_title_nag">Recordatorio #%1$d · ¿Ya tomaste tu creatina?</string>
     <string name="notif_title_multi">Toca creatina (toma %1$d/%2$d)</string>
     <string name="notif_title_main">Hora de tu creatina</string>
@@ -269,7 +269,7 @@
     <string name="snack_phrases_restored">Todas las frases silenciadas restauradas.</string>
     <string name="snack_tub_refilled">Bote repuesto a %1$s g.</string>
     <string name="snack_stock_updated">Stock actualizado a %1$s g.</string>
-    <string name="snack_backup_invalid">El archivo no es una copia válida de Creatinapp.</string>
+    <string name="snack_backup_invalid">El archivo no es una copia válida de CreatineApp.</string>
     <string name="snack_backup_restored">Copia restaurada (%1$d tomas).</string>
     <string name="snack_test_sent">Notificación de prueba enviada.</string>
     <string name="snack_test_permission">Activa el permiso de notificaciones para probar los avisos.</string>

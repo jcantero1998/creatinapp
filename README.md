@@ -1,12 +1,12 @@
-# Creatinapp
+# CreatineApp
 
 <p align="center">
-  <img src="store-assets/feature_graphic_1024x500.png" alt="Creatinapp banner" width="100%" />
+  <img src="store-assets/feature_graphic_1024x500.png" alt="CreatineApp banner" width="100%" />
 </p>
 
 Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material 3** to remind you to take your daily creatine dose, track streaks and adherence metrics, manage tub stock, and keep things fun with customizable **ES / EN** messages — completely **offline-first** with no account, ads, or tracking.
 
-> **Version:** `1.1.2` (`versionCode = 4`) · **Package ID:** `com.creatineapp.android` · **Privacy Policy:** [creatineapp-privacy.netlify.app](https://creatineapp-privacy.netlify.app)
+> **Version:** `1.1.3` (`versionCode = 5`) · **Package ID:** `com.creatineapp.android` · **Privacy Policy:** [creatineapp-privacy.netlify.app](https://creatineapp-privacy.netlify.app)
 
 ---
 

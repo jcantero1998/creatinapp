@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Creatinapp</string>
+    <string name="app_name">CreatineApp</string>
 
     <!-- App Shortcuts -->
     <string name="shortcut_log_dose_short">Log dose</string>
@@ -212,7 +212,7 @@
     <string name="tone_custom_desc">Use your own saved phrases</string>
 
     <!-- Onboarding -->
-    <string name="onb_step1_title">Welcome to Creatinapp!</string>
+    <string name="onb_step1_title">Welcome to CreatineApp!</string>
     <string name="onb_step1_subtitle">Set up your dose and tub in just a few seconds.</string>
     <string name="onb_phase_question">Which phase are you in?</string>
     <string name="onb_loading_hint">Loading duration (auto-switches to maintenance):</string>
@@ -224,7 +224,7 @@
     <string name="onb_nag_sub">Repeats every 30 min until you mark it taken</string>
     <string name="onb_quiet_from">Do not disturb after</string>
     <string name="onb_step3_title">Add your flavor of humor</string>
-    <string name="onb_step3_subtitle">Choose how Creatinapp talks to you.</string>
+    <string name="onb_step3_subtitle">Choose how CreatineApp talks to you.</string>
     <string name="onb_notif_granted">Notification permission enabled</string>
     <string name="onb_notif_enable">Enable notifications</string>
 
@@ -237,7 +237,7 @@
     <string name="channel_silent_desc">Discreet visual alerts without sound</string>
     <string name="channel_stock_name">Stock alerts</string>
     <string name="channel_stock_desc">Alerts when your creatine tub is running low</string>
-    <string name="notif_title_test">Test reminder · Creatinapp</string>
+    <string name="notif_title_test">Test reminder · CreatineApp</string>
     <string name="notif_title_nag">Reminder #%1$d · Taken your creatine yet?</string>
     <string name="notif_title_multi">Time for creatine (dose %1$d/%2$d)</string>
     <string name="notif_title_main">Time for your creatine</string>
@@ -269,7 +269,7 @@
     <string name="snack_phrases_restored">Muted phrases restored.</string>
     <string name="snack_tub_refilled">Tub refilled to %1$s g.</string>
     <string name="snack_stock_updated">Stock updated to %1$s g.</string>
-    <string name="snack_backup_invalid">This file is not a valid Creatinapp backup.</string>
+    <string name="snack_backup_invalid">This file is not a valid CreatineApp backup.</string>
     <string name="snack_backup_restored">Backup restored (%1$d doses).</string>
     <string name="snack_test_sent">Test notification sent.</string>
     <string name="snack_test_permission">Enable notification permission to test alerts.</string>
