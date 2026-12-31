@@ -26,6 +26,10 @@ object ReminderTimeCalculator {
         return date.toString() in settings.pausedDatesIso
     }
 
+    fun computeSnoozeTime(now: LocalDateTime, snoozeMinutes: Int): LocalDateTime {
+        return now.plusMinutes(snoozeMinutes.coerceIn(1, 180).toLong())
+    }
+
     fun applyLoadingTransitionIfNeeded(
         settings: ReminderSettings,
         today: LocalDate

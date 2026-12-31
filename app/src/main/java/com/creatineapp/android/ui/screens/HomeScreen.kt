@@ -1,5 +1,6 @@
 package com.creatineapp.android.ui.screens
 
+import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.Inventory2
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.PauseCircle
+import androidx.compose.material.icons.rounded.Snooze
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -80,7 +83,9 @@ import kotlin.math.sin
 fun HomeScreen(
     uiState: CreatineUiState,
     hasNotificationPermission: Boolean,
+    canExactAlarm: Boolean,
     onRequestNotificationPermission: () -> Unit,
+    onOpenExactAlarmSettings: () -> Unit,
     onLogDose: () -> Unit,
     onUndoDose: () -> Unit,
     onResumeReminders: () -> Unit,
@@ -243,6 +248,46 @@ fun HomeScreen(
                 }
             }
 
+            if (settings.enabled && hasNotificationPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !canExactAlarm) {
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                        ),
+                        shape = RoundedCornerShape(20.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Alarm,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = tr(R.string.home_exact_alarm_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                                Text(
+                                    text = tr(R.string.home_exact_alarm_body),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                            }
+                            TextButton(onClick = onOpenExactAlarmSettings) {
+                                Text(tr(R.string.action_allow))
+                            }
+                        }
+                    }
+                }
+            }
+
             item {
                 HeroDoseCard(
                     progress = progress,
@@ -253,6 +298,7 @@ fun HomeScreen(
                     gramsPerDose = settings.gramsPerDose,
                     isGoalDone = isGoalDone,
                     nextReminder = uiState.nextReminder,
+                    snoozedUntil = uiState.snoozedUntil,
                     remindersEnabled = settings.enabled,
                     isPausedToday = metrics.isPausedToday,
                     today = today,
@@ -373,6 +419,7 @@ private fun HeroDoseCard(
     gramsPerDose: Double,
     isGoalDone: Boolean,
     nextReminder: LocalDateTime?,
+    snoozedUntil: LocalDateTime?,
     remindersEnabled: Boolean,
     isPausedToday: Boolean,
     today: LocalDate,
@@ -530,18 +577,29 @@ private fun HeroDoseCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = if (remindersEnabled && !isPausedToday) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsOff,
+                        imageVector = when {
+                            snoozedUntil != null -> Icons.Rounded.Snooze
+                            remindersEnabled && !isPausedToday -> Icons.Rounded.NotificationsActive
+                            else -> Icons.Rounded.NotificationsOff
+                        },
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                         tint = if (remindersEnabled && !isPausedToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = DateFormatting.formatNextReminderLabel(
-                            enabled = remindersEnabled,
-                            nextReminder = nextReminder,
-                            today = today,
-                            isEnglish = isEnglish
-                        ),
+                        text = if (snoozedUntil != null) {
+                            tr(
+                                R.string.home_snoozed_until,
+                                DateFormatting.formatHourMinute(snoozedUntil.hour, snoozedUntil.minute)
+                            )
+                        } else {
+                            DateFormatting.formatNextReminderLabel(
+                                enabled = remindersEnabled,
+                                nextReminder = nextReminder,
+                                today = today,
+                                isEnglish = isEnglish
+                            )
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )

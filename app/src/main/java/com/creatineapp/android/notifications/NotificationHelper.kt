@@ -34,6 +34,9 @@ object NotificationHelper {
 
     const val ACTION_MARK_TAKEN = "com.creatineapp.android.ACTION_MARK_TAKEN"
     const val ACTION_SNOOZE = "com.creatineapp.android.ACTION_SNOOZE"
+    const val EXTRA_SNOOZE_MINUTES = "extra_snooze_minutes"
+    const val EXTRA_IS_TEST = "extra_is_test"
+    const val EXTRA_APP_LANGUAGE = "extra_app_language"
 
     private const val REQ_OPEN_APP = 3001
     private const val REQ_MARK_TAKEN = 3002
@@ -155,6 +158,9 @@ object NotificationHelper {
 
         val snoozeIntent = Intent(context, NotificationActionReceiver::class.java).apply {
             action = ACTION_SNOOZE
+            putExtra(EXTRA_SNOOZE_MINUTES, settings.snoozeMinutes)
+            putExtra(EXTRA_IS_TEST, isTest)
+            putExtra(EXTRA_APP_LANGUAGE, settings.appLanguage.name)
         }
         val snoozePendingIntent = PendingIntent.getBroadcast(
             context,

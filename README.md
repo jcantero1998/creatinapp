@@ -6,7 +6,7 @@
 
 Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material 3** to remind you to take your daily creatine dose, track streaks and adherence metrics, manage tub stock, and keep things fun with customizable **ES / EN** messages — completely **offline-first** with no account, ads, or tracking.
 
-> **Version:** `1.1.1` (`versionCode = 3`) · **Package ID:** `com.creatineapp.android` · **Privacy Policy:** [creatineapp-privacy.netlify.app](https://creatineapp-privacy.netlify.app)
+> **Version:** `1.1.2` (`versionCode = 4`) · **Package ID:** `com.creatineapp.android` · **Privacy Policy:** [creatineapp-privacy.netlify.app](https://creatineapp-privacy.netlify.app)
 
 ---
 
@@ -39,7 +39,7 @@ Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material 3*
 | Persistence | AndroidX DataStore Preferences `1.3.0` (100% local) |
 | Build & Tooling | AGP `9.5.3`, Gradle `9.9.4`, R8 + resource shrinking |
 | Android SDK | `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26` |
-| Testing | JUnit 4 + `kotlinx-coroutines-test` (**56/56 unit tests passing**) |
+| Testing | JUnit 4 + `kotlinx-coroutines-test` (**58/58 unit tests passing**) |
 
 ---
 
@@ -60,7 +60,7 @@ app/src/main/java/com/creatineapp/android/
     ├── theme/          # Material 3 Dark/Light palettes & reactive system bars
     └── Localization.kt # Runtime ES/EN switching helpers
 
-app/src/test/           # 56 pure JVM unit tests across 8 test classes
+app/src/test/           # 58 pure JVM unit tests across 8 test classes
 privacy-site/           # Static privacy policy deployed to Netlify
 store-assets/           # Play Store icon, feature graphic, screenshots & listing copy
 ```
@@ -70,7 +70,7 @@ store-assets/           # Play Store icon, feature graphic, screenshots & listin
 ## Build & Test
 
 ```powershell
-# Run all unit tests (56/56)
+# Run all unit tests (58/58)
 .\gradlew.bat testDebugUnitTest --no-daemon
 
 # Build signed release App Bundle (.aab) and APK

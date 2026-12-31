@@ -301,4 +301,10 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="onb_pick_quiet_time">Other</string>
+    <string name="toast_snoozed">Reminder snoozed %1$d min (%2$s)</string>
+    <string name="home_snoozed_until">Snoozed until %1$s</string>
+    <string name="home_exact_alarm_title">Allow exact alarms</string>
+    <string name="home_exact_alarm_body">Needed so reminders and snooze ring on time when the app is closed.</string>
+    <string name="settings_battery_tip">If reminders or snooze are delayed when closing the app, set Battery to Unrestricted.</string>
+    <string name="action_settings">Settings</string>
 </resources>

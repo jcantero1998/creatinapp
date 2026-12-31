@@ -225,4 +225,14 @@ class ReminderTimeCalculatorTest {
         assertEquals(8, transitioned.reminderHour)
         assertEquals(30, transitioned.reminderMinute)
     }
+
+    @Test
+    fun `computeSnoozeTime respects 1 to 180 minute range and clamps out-of-range values`() {
+        val base = LocalDateTime.of(2026, 12, 31, 9, 0)
+        assertEquals(LocalDateTime.of(2026, 12, 31, 9, 1), ReminderTimeCalculator.computeSnoozeTime(base, 1))
+        assertEquals(LocalDateTime.of(2026, 12, 31, 9, 15), ReminderTimeCalculator.computeSnoozeTime(base, 15))
+        assertEquals(LocalDateTime.of(2026, 12, 31, 12, 0), ReminderTimeCalculator.computeSnoozeTime(base, 180))
+        assertEquals(LocalDateTime.of(2026, 12, 31, 9, 1), ReminderTimeCalculator.computeSnoozeTime(base, 0))
+        assertEquals(LocalDateTime.of(2026, 12, 31, 12, 0), ReminderTimeCalculator.computeSnoozeTime(base, 999))
+    }
 }

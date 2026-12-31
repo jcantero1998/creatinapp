@@ -243,4 +243,17 @@ class CreatineRepositoryTest {
         assertEquals(45, loaded.snoozeMinutes)
         assertEquals(45, loaded.pausedDatesIso.size)
     }
+
+    @Test
+    fun `snoozeUntilMillis persists and clears cleanly`() = runTest {
+        val repo = createRepository()
+        assertEquals(null, repo.getSnoozeUntilMillis())
+
+        val targetMillis = 1_800_000_000_000L
+        repo.setSnoozeUntilMillis(targetMillis)
+        assertEquals(targetMillis, repo.getSnoozeUntilMillis())
+
+        repo.setSnoozeUntilMillis(null)
+        assertEquals(null, repo.getSnoozeUntilMillis())
+    }
 }

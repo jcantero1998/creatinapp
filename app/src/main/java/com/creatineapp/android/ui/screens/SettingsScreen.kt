@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -104,8 +105,10 @@ fun SettingsScreen(
     settings: ReminderSettings,
     hasNotificationPermission: Boolean,
     canExactAlarm: Boolean,
+    isBatteryUnrestricted: Boolean,
     onRequestNotificationPermission: () -> Unit,
     onOpenExactAlarmSettings: () -> Unit,
+    onOpenBatteryOptimizationSettings: () -> Unit,
     onUpdateSettings: ((ReminderSettings) -> ReminderSettings) -> Unit,
     onAddReminderTime: (Int, Int) -> Unit,
     onUpdateReminderTime: (Int, Int, Int) -> Unit,
@@ -542,6 +545,36 @@ fun SettingsScreen(
                             )
                             TextButton(onClick = onOpenExactAlarmSettings) {
                                 Text(tr(R.string.action_allow))
+                            }
+                        }
+                    }
+                }
+
+                if (settings.enabled && !isBatteryUnrestricted) {
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.BatteryAlert,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = tr(R.string.settings_battery_tip),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = onOpenBatteryOptimizationSettings) {
+                                Text(tr(R.string.action_settings))
                             }
                         }
                     }

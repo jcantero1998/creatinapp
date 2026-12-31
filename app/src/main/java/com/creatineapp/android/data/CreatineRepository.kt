@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -85,6 +86,7 @@ class CreatineRepository(private val dataStore: DataStore<Preferences>) {
         val INTAKE_RECORDS = stringPreferencesKey("intake_records")
         val NAG_DATE_ISO = stringPreferencesKey("nag_date_iso")
         val NAG_COUNT_TODAY = intPreferencesKey("nag_count_today")
+        val SNOOZE_UNTIL_MILLIS = longPreferencesKey("snooze_until_millis")
     }
 
     val settingsFlow: Flow<ReminderSettings> = dataStore.data.map { prefs ->
@@ -99,6 +101,10 @@ class CreatineRepository(private val dataStore: DataStore<Preferences>) {
     val containerHistoryFlow: Flow<List<ContainerHistoryEntry>> = dataStore.data.map { prefs ->
         ContainerHistorySerializer.deserialize(prefs[Keys.CONTAINER_HISTORY].orEmpty())
             .sortedByDescending { it.endDate }
+    }
+
+    val snoozeUntilFlow: Flow<Long?> = dataStore.data.map { prefs ->
+        prefs[Keys.SNOOZE_UNTIL_MILLIS]
     }
 
     suspend fun getSettings(): ReminderSettings {
@@ -340,6 +346,20 @@ class CreatineRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { prefs ->
             prefs[Keys.NAG_DATE_ISO] = date.toString()
             prefs[Keys.NAG_COUNT_TODAY] = 0
+        }
+    }
+
+    suspend fun getSnoozeUntilMillis(): Long? {
+        return dataStore.data.first()[Keys.SNOOZE_UNTIL_MILLIS]
+    }
+
+    suspend fun setSnoozeUntilMillis(epochMillis: Long?) {
+        dataStore.edit { prefs ->
+            if (epochMillis != null) {
+                prefs[Keys.SNOOZE_UNTIL_MILLIS] = epochMillis
+            } else {
+                prefs.remove(Keys.SNOOZE_UNTIL_MILLIS)
+            }
         }
     }
 

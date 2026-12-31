@@ -93,6 +93,9 @@ fun CreatineAppRoot(
     var canExactAlarm by remember {
         mutableStateOf(ReminderScheduler.canScheduleExactAlarms(context))
     }
+    var isBatteryUnrestricted by remember {
+        mutableStateOf(ReminderScheduler.isIgnoringBatteryOptimizations(context))
+    }
     val snackbarHostState = remember { SnackbarHostState() }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -166,7 +169,12 @@ fun CreatineAppRoot(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 hasNotificationPermission = NotificationHelper.hasNotificationPermission(context)
-                canExactAlarm = ReminderScheduler.canScheduleExactAlarms(context)
+                val nowCanExact = ReminderScheduler.canScheduleExactAlarms(context)
+                if (nowCanExact && !canExactAlarm) {
+                    viewModel.rescheduleAlarms()
+                }
+                canExactAlarm = nowCanExact
+                isBatteryUnrestricted = ReminderScheduler.isIgnoringBatteryOptimizations(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -213,6 +221,19 @@ fun CreatineAppRoot(
                 data = Uri.parse("package:${context.packageName}")
             }
             context.startActivity(intent)
+        }
+    }
+
+    val openBatteryOptimizationSettings: () -> Unit = {
+        runCatching {
+            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }.onFailure {
+            runCatching {
+                val fallback = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.parse("package:${context.packageName}")
+                }
+                context.startActivity(fallback)
+            }
         }
     }
 
@@ -280,7 +301,9 @@ fun CreatineAppRoot(
                         AppTab.HOME -> HomeScreen(
                             uiState = uiState,
                             hasNotificationPermission = hasNotificationPermission,
+                            canExactAlarm = canExactAlarm,
                             onRequestNotificationPermission = requestNotifications,
+                            onOpenExactAlarmSettings = openExactAlarmSettings,
                             onLogDose = { viewModel.logDose() },
                             onUndoDose = { viewModel.undoDose() },
                             onResumeReminders = viewModel::resumeReminders,
@@ -304,8 +327,10 @@ fun CreatineAppRoot(
                             settings = uiState.settings,
                             hasNotificationPermission = hasNotificationPermission,
                             canExactAlarm = canExactAlarm,
+                            isBatteryUnrestricted = isBatteryUnrestricted,
                             onRequestNotificationPermission = requestNotifications,
                             onOpenExactAlarmSettings = openExactAlarmSettings,
+                            onOpenBatteryOptimizationSettings = openBatteryOptimizationSettings,
                             onUpdateSettings = viewModel::updateSettings,
                             onAddReminderTime = viewModel::addReminderTime,
                             onUpdateReminderTime = viewModel::updateReminderTime,

@@ -301,4 +301,10 @@
     <string name="theme_dark">Oscuro</string>
     <string name="theme_light">Claro</string>
     <string name="onb_pick_quiet_time">Otra hora</string>
+    <string name="toast_snoozed">Recordatorio pospuesto %1$d min (%2$s)</string>
+    <string name="home_snoozed_until">Pospuesto hasta las %1$s</string>
+    <string name="home_exact_alarm_title">Permite alarmas exactas</string>
+    <string name="home_exact_alarm_body">Necesario para que los avisos y posponer suenen puntuales con la app cerrada.</string>
+    <string name="settings_battery_tip">Si los avisos o posponer se retrasan al cerrar la app, pon la batería en «Sin restricciones».</string>
+    <string name="action_settings">Ajustes</string>
 </resources>

@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -40,6 +41,7 @@ data class CreatineUiState(
     val containerHistory: List<ContainerHistoryEntry> = emptyList(),
     val metrics: CreatineMetrics = MetricsCalculator.calculate(emptyList(), ReminderSettings()),
     val nextReminder: LocalDateTime? = null,
+    val snoozedUntil: LocalDateTime? = null,
     val selectedMonth: YearMonth = YearMonth.now(),
     val selectedDate: LocalDate = LocalDate.now(),
     val snackbarMessage: String? = null,
@@ -75,10 +77,12 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
         repository.settingsFlow,
         repository.recordsFlow,
         repository.containerHistoryFlow,
+        repository.snoozeUntilFlow,
         overlayFlow
-    ) { settings, records, containerHistory, overlay ->
+    ) { settings, records, containerHistory, snoozeMillis, overlay ->
         val today = LocalDate.now()
         val now = LocalDateTime.now()
+        val nowMillis = System.currentTimeMillis()
         val isEn = app.isEnglishFor(settings.appLanguage)
         val metrics = MetricsCalculator.calculate(
             records = records,
@@ -92,6 +96,17 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
             now = now,
             todayTakenDoses = metrics.todayTakenDoses
         )
+        val snoozedUntil = if (
+            snoozeMillis != null &&
+            snoozeMillis > nowMillis &&
+            settings.enabled &&
+            !metrics.isPausedToday &&
+            metrics.todayTakenDoses < metrics.todayTargetDoses
+        ) {
+            LocalDateTime.ofInstant(Instant.ofEpochMilli(snoozeMillis), ZoneId.systemDefault())
+        } else {
+            null
+        }
         CreatineUiState(
             isLoaded = true,
             settings = settings,
@@ -99,6 +114,7 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
             containerHistory = containerHistory,
             metrics = metrics,
             nextReminder = nextReminder,
+            snoozedUntil = snoozedUntil,
             selectedMonth = overlay.selectedMonth,
             selectedDate = overlay.selectedDate,
             snackbarMessage = overlay.snackbarMessage,
@@ -115,18 +131,45 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
             val today = LocalDate.now()
             val transitioned = repository.applyAutoLoadingTransitionIfNeeded(today)
             val settings = repository.getSettings()
-            val takenToday = repository.getRecords().count { it.date == today }
-            if (settings.enabled) {
-                ReminderScheduler.scheduleNextMainReminder(
-                    context = app,
-                    settings = settings,
-                    todayTakenDoses = takenToday
-                )
-            }
+            rescheduleAlarmsInternal(today, settings)
             if (transitioned) {
                 snackbarMessage.value = localizedString(settings.appLanguage, R.string.snack_auto_maintenance)
             }
             CreatineWidgetProvider.requestUpdate(app)
+        }
+    }
+
+    fun rescheduleAlarms() {
+        viewModelScope.launch {
+            val today = LocalDate.now()
+            repository.applyAutoLoadingTransitionIfNeeded(today)
+            val settings = repository.getSettings()
+            rescheduleAlarmsInternal(today, settings)
+        }
+    }
+
+    private suspend fun rescheduleAlarmsInternal(today: LocalDate, settings: ReminderSettings) {
+        val takenToday = repository.getRecords().count { it.date == today }
+        if (!settings.enabled) {
+            ReminderScheduler.cancelAll(app)
+            repository.setSnoozeUntilMillis(null)
+            return
+        }
+        ReminderScheduler.scheduleNextMainReminder(
+            context = app,
+            settings = settings,
+            todayTakenDoses = takenToday
+        )
+        val snoozeUntil = repository.getSnoozeUntilMillis()
+        val nowMillis = System.currentTimeMillis()
+        if (snoozeUntil != null &&
+            snoozeUntil > nowMillis &&
+            !ReminderTimeCalculator.isPausedOn(settings, today) &&
+            takenToday < settings.effectiveDosesPerDay
+        ) {
+            ReminderScheduler.scheduleSnoozeAt(app, snoozeUntil, isTest = false)
+        } else if (snoozeUntil != null) {
+            repository.setSnoozeUntilMillis(null)
         }
     }
 
@@ -164,6 +207,7 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
                     NotificationHelper.cancelReminderNotification(app)
                     ReminderScheduler.cancelFollowUpAlarms(app)
                     repository.resetNagCount(today)
+                    repository.setSnoozeUntilMillis(null)
                     if (previousTodayCount < target) {
                         showCelebration.value = true
                     }
@@ -245,6 +289,7 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
             } else {
                 ReminderScheduler.cancelAll(app)
                 NotificationHelper.cancelReminderNotification(app)
+                repository.setSnoozeUntilMillis(null)
             }
             NotificationHelper.ensureChannels(app, updated.appLanguage)
             CreatineWidgetProvider.requestUpdate(app)
@@ -256,6 +301,7 @@ class CreatineViewModel(application: Application) : AndroidViewModel(application
             val updated = repository.pauseForDays(days)
             ReminderScheduler.cancelFollowUpAlarms(app)
             NotificationHelper.cancelReminderNotification(app)
+            repository.setSnoozeUntilMillis(null)
             val takenToday = repository.getRecords().count { it.date == LocalDate.now() }
             if (updated.enabled) {
                 ReminderScheduler.scheduleNextMainReminder(

@@ -17,6 +17,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         val triggerType = intent.getStringExtra(ReminderScheduler.EXTRA_TRIGGER_TYPE)
             ?: ReminderScheduler.TRIGGER_SCHEDULED
+        val isTest = intent.getBooleanExtra(ReminderScheduler.EXTRA_IS_TEST, false)
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -28,10 +29,23 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                 repository.applyAutoLoadingTransitionIfNeeded(today)
                 val settings = repository.getSettings()
                 val takenToday = repository.getRecords().count { it.date == today }
+
+                if (triggerType == ReminderScheduler.TRIGGER_SNOOZE && isTest) {
+                    NotificationHelper.showReminderNotification(
+                        context = context,
+                        settings = settings,
+                        takenToday = takenToday,
+                        isSmartNag = false,
+                        isTest = true
+                    )
+                    return@launch
+                }
+
                 val isPaused = ReminderTimeCalculator.isPausedOn(settings, today)
 
                 if (!settings.enabled || isPaused || takenToday >= settings.effectiveDosesPerDay) {
                     ReminderScheduler.cancelFollowUpAlarms(context)
+                    repository.setSnoozeUntilMillis(null)
                     if (settings.enabled) {
                         ReminderScheduler.scheduleNextMainReminder(
                             context = context,
@@ -49,6 +63,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                 when (triggerType) {
                     ReminderScheduler.TRIGGER_SCHEDULED -> {
                         repository.resetNagCount(today)
+                        repository.setSnoozeUntilMillis(null)
                         NotificationHelper.showReminderNotification(
                             context = context,
                             settings = settings,
@@ -89,6 +104,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     }
 
                     ReminderScheduler.TRIGGER_SNOOZE -> {
+                        repository.setSnoozeUntilMillis(null)
                         val currentNagCount = repository.getNagCountForDate(today)
                         NotificationHelper.showReminderNotification(
                             context = context,
